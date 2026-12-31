@@ -1,4 +1,40 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Do or Drink</title><style>/*STYLE*/</style>
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Do or Drink</title><style>*{box-sizing:border-box}body{margin:0;color:#171717;background:radial-gradient(#dedbce .85px,transparent 1px) center/18px 18px,#faf7eb;font:16px Arial,sans-serif;overflow-x:hidden}
+main{width:min(100% - 40px,394px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:22px 0 16px;gap:18px}
+header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+button,input,dialog,article{font:inherit;color:inherit;background:#fffef8;border:2.5px solid;border-radius:14px;width:100%;padding:15px}
+button{cursor:pointer;box-shadow:0 4px #171717;font-size:18px;font-weight:800;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:none}
+header button,.mini,header b{width:auto;font-size:14px;padding:8px 13px;border-radius:30px;box-shadow:none;border:2px solid;font-weight:bold}
+header b{background:#171717;color:white;border-color:#171717}
+#home svg{display:block;width:100%;height:clamp(110px,22svh,200px)}
+h1,h2{text-align:center;font-weight:1000;letter-spacing:-.065em;margin:0 0 26px;font-size:min(14vw,62px);-webkit-text-stroke:.035em}
+i{font:bold italic .6em Georgia;vertical-align:12%;letter-spacing:-.07em}
+h2{font-size:32px;letter-spacing:-1px;margin:18px auto}
+label{display:block;font-weight:bold;font-size:15px;margin:14px 0 7px}
+form button,.row+button{margin-top:15px}
+input{font-size:18px;outline-offset:3px}
+.check{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:24px;font-weight:500}
+[type=checkbox]{width:19px;height:19px;accent-color:#171717}
+.lime{background:#d2ff54}footer{text-align:center;font-size:13px;color:#59574f}
+dialog{max-width:min(92vw,410px);line-height:1.4;padding:22px}dialog::backdrop{background:#17171799}
+aside{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#171717;color:white;padding:14px;border-radius:12px;width:max-content;max-width:92vw;text-align:center}
+#room{text-align:center;overflow-wrap:anywhere}
+.big{font:bold min(14vw,62px) monospace;letter-spacing:.04em;margin:10px auto 24px}
+.row{margin:12px 0;text-align:left}.row span{min-width:0}
+article{background:var(--color);color:var(--ink,#171717);border:3px solid #171717;box-shadow:0 6px #171717;min-height:clamp(290px,49svh,480px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;align-items:center;touch-action:pan-y;user-select:none;transition:transform .2s;transform:rotate(-1deg);padding:22px 18px;border-radius:23px}
+article strong{font-size:clamp(23px,6.8vw,32px);line-height:1.15;letter-spacing:-.6px}
+article.long strong{font-size:clamp(19px,5.25vw,24px)}
+article b{letter-spacing:2px;font-size:14px}article svg{height:34px;width:32px;margin:0 3px}
+article small{display:block;font-weight:bold;font-size:17px;margin-top:6px}
+.actions{margin:25px 0 18px}.actions button{font-size:16px;padding:15px 3px}.red{background:#ff887b}
+details{margin-top:22px}summary{cursor:pointer;font-weight:bold}
+
+[hidden]{display:none!important}
+#network{text-align:center;font-size:15px;line-height:1.35}
+#network:empty{display:none}
+#retry{margin:auto}
+aside{z-index:10}
+</style>
 <body><main><header><b id="brand">18+</b><button id="help">?　Pravidla</button></header>
 <section id="home">
 <svg viewBox="0 0 360 172" aria-hidden="true" fill="#171717" stroke="#171717" stroke-width="4" stroke-linejoin="round">
@@ -12,6 +48,575 @@
 <div id="new"><button class="lime">Vytvořit hru</button><button type="button" id="join">Připojit se kódem</button>
 <label class="check"><input type="checkbox" id="special" checked> Přidat 15 speciálních karet</label></div>
 <div id="existing" hidden><label for="code">Kód hry</label><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000"><button class="lime">Připojit se</button><button id="cancel" type="button">Zpět</button></div></form></section>
-<section id="room" hidden></section><footer>Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
-<dialog><h2>Jak hrát</h2><p>Jeden hráč vytvoří hru. Ostatní otevřou stejnou stránku a zadají jeho šestimístný kód. Hrajete v pořadí připojení.</p><p><b>Doprava ✓</b> Úkol je splněný a karta vypadne ze hry.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p><p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p><p>Rošáda, Eso a Shot mají vlastní pokyny. Potvrď je doprava. Hra končí vyčerpáním balíčku.</p><p>Vše je dobrovolné. Respektujte souhlas ostatních. Úkol i pití můžeš kdykoli odmítnout bez postihu.</p><button class="lime" onclick="this.parentNode.close()">Rozumím</button></dialog>
-<aside role="status" hidden></aside><script>/*APP*/</script></body></html>
+<section id="room" hidden></section><div id="network" role="status"></div><button hidden id="retry" class="mini">Zkusit připojení znovu</button><footer>Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
+<dialog><h2>Jak hrát</h2><p>Jeden hráč vytvoří hru a nechá stránku otevřenou. Jakmile je místnost online, může se připojit zbytek skupiny. Ostatní otevřou stejnou stránku a zadají jeho šestimístný kód. Hrajete v pořadí připojení.</p><p><b>Doprava ✓</b> Úkol je splněný a karta vypadne ze hry.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p><p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p><p>Rošáda, Eso a Shot mají vlastní pokyny. Potvrď je doprava. Hra končí vyčerpáním balíčku.</p><p>Vše je dobrovolné. Respektujte souhlas ostatních. Úkol i pití můžeš kdykoli odmítnout bez postihu.</p><button class="lime" onclick="this.parentNode.close()">Rozumím</button></dialog>
+<aside role="status" hidden></aside><script>const cards=[
+ [
+  "Sepiš všechny svoje ex v abecedním pořadí.",
+  1
+ ],
+ [
+  "Popiš se jako bys byl/a druhé pohlaví.",
+  1
+ ],
+ [
+  "Skákej panáky až do svého dalšího tahu.",
+  1
+ ],
+ [
+  "Zapni livestream na instagramu a přečti veškerý text na láhvi šamponu či jiného čistícího prostředku.",
+  1
+ ],
+ [
+  "Vyjdi ven a snaž se přivolat déšť. Úspěšnost vyvolávání určují ostatní hráči.",
+  1
+ ],
+ [
+  "Do tvého dalšího tahu se musíš koukat s člověkem naproti tobě navzájem do očí. Kdo to poruší, pije.",
+  1
+ ],
+ [
+  "Prvnímu člověku ve tvých zprávách pošli gif, který vybere člověk po tvé levici.",
+  1
+ ],
+ [
+  "Člověk ob dva lidi zleva ti vybere novou profilovku na tvé nejčastěji používané sociální síti. Musíš si ji nechat po celý zbytek večera.",
+  1
+ ],
+ [
+  "Během 3 minut se pokus sbalit člověka opačného pohlaví který naposledy pil, jako byste byli na baru.",
+  1
+ ],
+ [
+  "Polož ruku na ramena člověka po tvé pravici a zašeptej mu do ucha: “Už budu, už budu!”",
+  1
+ ],
+ [
+  "Ukaž nejvíce flexibilní věc, co umíš se svým tělem.",
+  1
+ ],
+ [
+  "Dělej provokativní gesta kdykoliv mluvíš po další dvě kola.",
+  1
+ ],
+ [
+  "Scrolluj svými kontakty, dokud někdo neřekne stop. Danému člověku zavolej, nebo si ho smaž z kontaktů.",
+  1
+ ],
+ [
+  "Řekni 2 pravdy a 1 lež. Pokud ostatní odhalí lež, piješ.",
+  1
+ ],
+ [
+  "Během 2 minut detailně popiš, jak zjišťuješ, jestli se ti někdo líbí, jako bys byl/a v TED Talku.",
+  1
+ ],
+ [
+  "Předveď nejvíce sexy chůzi. Není dost sexy dokud to neuzná člověk, co hrál před tebou.",
+  1
+ ],
+ [
+  "Vyber náhodnou knihu, náhodnou stranu a přečti první odstavec co nejvíce nadrženým hlasem.",
+  1
+ ],
+ [
+  "Každý člověk tě něčím nakrmí a ty vždy musíš co nejvíce vzrušeně odpovědět: “Thank you Daddy!”",
+  1
+ ],
+ [
+  "2 minuty twerkuj na vybranou písničku. Písničku vybírá nejstarší hráč.",
+  1
+ ],
+ [
+  "Zavolej na číslo, které vybere nejbližší muž po tvé pravici, a trvej na tom, že volaný telefonoval tobě, ne ty jemu. Hádej se s ním, dokud to nezavěsí.",
+  1
+ ],
+ [
+  "Předveď jak se nandavá kondom na prvním předmětu kolem tebe.",
+  1
+ ],
+ [
+  "Vyfoť svůdné selfie a pošli ho všem lidem opačného pohlaví v místnosti.",
+  1
+ ],
+ [
+  "Přidej na svoje IG story selfie s co nejvíce otevřenou pusou do “O”.",
+  1
+ ],
+ [
+  "Zkus odhadnout kinky všech ostatních v místnosti.",
+  1
+ ],
+ [
+  "Do konce hry se drž s člověkem po tvé levici za ruku. Kdo to poruší pije dva panáky.",
+  2
+ ],
+ [
+  "Vyber člověka, který ti může cokoliv přidat na tvoje sociální sítě.",
+  2
+ ],
+ [
+  "2 minuty si povídej se svojí rukou, jako bys plánoval sex s člověkem o 3 místa do prava.",
+  2
+ ],
+ [
+  "První člověk opačného pohlaví po tvé pravici může po 3 minuty dělat cokoliv na tvém účtu na seznamce.",
+  2
+ ],
+ [
+  "Čtvrtý hráč z leva vybere instagramový účet (nikoho z hráčů) a tomu musíš olajkovat všechny fotky za poslední rok.",
+  2
+ ],
+ [
+  "Vypij půllitr piva pod 30 vteřin.",
+  2
+ ],
+ [
+  "Namíchej 6 různých tekutin do sklenice a vypij to.",
+  2
+ ],
+ [
+  "Natoč ig story, jak zpíváš svoji oblíbenou love songu.",
+  2
+ ],
+ [
+  "Předveď jak vyprstit ženu.",
+  2
+ ],
+ [
+  "Všechny osoby druhého pohlaví si postupně hodí kostkou, komu jako první padne 6, tak s tebou předvede co nejvíce sexuálních pozic, přičemž si prohoďte role muže a ženy při sexu. Máte na to 90 sekund.",
+  2
+ ],
+ [
+  "Po zbytek hry hraj pouze ve spodním prádle.",
+  2
+ ],
+ [
+  "Olízni břicho nejmladšímu člověku opačného pohlaví.",
+  2
+ ],
+ [
+  "Zavaž si oči. Ostatní mezitím vyberou něčí část těla, tu ti dají před obličej a ty ji musíš políbit.",
+  2
+ ],
+ [
+  "Předveď, jak vypadal tvůj první sex.",
+  2
+ ],
+ [
+  "Zavolej svému poslednímu volanému číslu a po 30 vteřin pouze vzdychej.",
+  2
+ ],
+ [
+  "Dej druhému člověku po tvé levici pusu na 5 míst zakrytých oblečením. Tvé rty se musí vždy dotknout kůže.",
+  2
+ ],
+ [
+  "Sudnej něčí triko pouze zubama.",
+  2
+ ],
+ [
+  "Převeď orální sex na nejbližším předmětu kolem tebe.",
+  2
+ ],
+ [
+  "Svlékni se, jak moc dokážeš. Dej si panáka za každý kus oblečení, co na tobě zbude.",
+  2
+ ],
+ [
+  "Sundej si triko a dráždi své bradavky, dokud neztvrdnou.",
+  2
+ ],
+ [
+  "Předveď striptease na hit z 80. let, který vybere ten, kdo měl naposled narozeniny.",
+  2
+ ],
+ [
+  "Zkus vzrušit člověka druhého pohlaví, aniž by ses dotkl jakýchkoliv intimních míst. Máš na to minutu. Pokud se ti to nepovede, piješ.",
+  2
+ ],
+ [
+  "Na minutu vlez s někým koho vyberou ostatní pod tekoucí sprchu.",
+  2
+ ],
+ [
+  "Přehni se přes koleno druhého člověka po tvé pravici a nech ho, aby ti 20 krát naplácal.",
+  2
+ ],
+ [
+  "Sehraj s člověkem opačného pohlaví, který hrál naposledy, intro porna, zahrnující dovozce pizzy.",
+  2
+ ],
+ [
+  "Zavolej do pizzerie a zeptej se, jestli by ti mohli udělat pizzu ve tvaru penisu. Pokud ti to nezvednou, piješ.",
+  2
+ ],
+ [
+  "Napiš SMS zprávu mámě nebo tátovi: “Mám 2 gramy za 500 Kč. Máš pořád zájem?”",
+  2
+ ],
+ [
+  "Pošli svojí ex sexy hlasovku.",
+  3
+ ],
+ [
+  "Svlékni se do naha a udělej kotrmelec.",
+  3
+ ],
+ [
+  "Po celou dobu hry, kdykoliv ti přijde notifikace (nepočítají ze zprávy), sudnej si kus oblečení.",
+  3
+ ],
+ [
+  "Druhý člověk po tvé pravici vybere číslo ve tvém telefonu. Minutu povídej, jak moc se s daným člověkem chceš milovat.",
+  3
+ ],
+ [
+  "Zavolej jednomu ze svých rodičů, že potřebuješ nouzové kondomy.",
+  3
+ ],
+ [
+  "Nakrm všechny hráče opačného pohlaví z úst do úst.",
+  3
+ ],
+ [
+  "Olízni rty člověka druhého pohlaví, který sedí naproti tobě.",
+  3
+ ],
+ [
+  "Člověk po tvé levici udělá 10 dřepů, během čehož ty pod ním budeš mít obličej.",
+  3
+ ],
+ [
+  "Deset sekund se vykousni s člověkem naproti tobě.",
+  3
+ ],
+ [
+  "Udělej cucflek člověku po tvé pravici.",
+  3
+ ],
+ [
+  "Dej si do pusy něco sladkého a hráč po tvé levici vybere člověka co ti to musí z pusy vyndat pouze za použití vlastní pusy. Pokud se vám to nepovede, pijete oba.",
+  3
+ ],
+ [
+  "Po dobu 30 vteřin cucej bradavky člověka, který sedí 3 místa vlevo.",
+  3
+ ],
+ [
+  "Minutu tři svojí dlaní spodní prádlo, které má druhý člověk druhého pohlaví vpravo na sobě. Spodního prádla se musí dotýkat celá dlaň.",
+  3
+ ],
+ [
+  "Sundej nejbližší holce (ne sama sobě) podprsenku bez sundání trička. Podprsenku si nesmí do konce hry nandat.",
+  3
+ ],
+ [
+  "Pusť písničku Lollipop a po celou dobu Dry humpuj (sex, ale se vším oblečením na sobě) člověka opačného pohlaví, který sedí nejblíž po tvé levici.",
+  3
+ ],
+ [
+  "Dej na 10 sekund obličej mezi prsa ženy, která je má největší. Pokud ne nemůžete rozhodnout, která je má největší, udělej to všem ženám v místnosti.",
+  3
+ ],
+ [
+  "Detailně popiš svůj poslední orgasmus. (místo, čas, intenzitu, kdo ho způsobil, ...)",
+  3
+ ],
+ [
+  "Na 5 minut odejdi s člověkem druhého pohlaví naproti tobě do jiné místnosti a užijte si co nejintimnější chvíli co můžete. Co se tam stane musí zůstat mezi vámi.",
+  3
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "SHOT Všichni si dají panáka",
+  0
+ ],
+ [
+  "SHOT Všichni si dají panáka",
+  0
+ ],
+ [
+  "SHOT Všichni si dají panáka",
+  0
+ ],
+ [
+  "SHOT Všichni si dají panáka",
+  0
+ ]
+];
+const $=s=>document.querySelector(s)
+const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const room=$('#room')
+let busy=false, state, host, peer, link, generation=0, notice, deadline, game, online=false
+const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0]
+const key=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+function save(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}
+function read(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}}
+const prefix='cz-dod84-v3-'
+function status(msg){$('#network').textContent=msg}
+function reset(){
+ generation++;clearTimeout(deadline)
+ const old=peer
+ peer=link=state=game=null
+ host=busy=online=false
+ $("#retry").hidden=true
+ if(old)old.destroy()
+ save('current',null)
+ room.hidden=true;$('#home').hidden=false
+ status('');mode(false)
+}
+let loading
+function loadPeer(){
+ if(window.Peer)return Promise.resolve()
+ if(!loading)loading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
+  script.onload=()=>window.Peer?resolve():reject()
+  script.onerror=reject
+  document.head.append(script)
+ }).catch(e=>{loading=null;throw e})
+ return loading
+}
+function snapshot(i){
+ return {me:i,players:game.people.map(p=>p.name),phase:game.phase,turn:game.turn,code:game.code,special:game.special,count:game.deck.length,card:cards[game.deck[0]],rev:game.rev}
+}
+function sync(){
+ game.rev++
+ save('current',{game})
+ state=snapshot(0);render()
+ game.people.forEach((p,i)=>{if(i&&clients.get(p.id)?.open)clients.get(p.id).send(snapshot(i))})
+}
+const clients=new Map()
+function apply(i,action,rev,index){
+ if(i<0||!game)return
+ if(rev!==game.rev&&action!=='leave'){if(i&&clients.get(game.people[i].id)?.open)clients.get(game.people[i].id).send(snapshot(i));return}
+ if(action==='start'&&!i&&game.phase!=='play')shuffle(game)
+ else if(action==='remove'&&!i&&Number.isInteger(index)&&index>0&&game.people[index]||action==='leave'&&i>0){
+  const pos=i||index, [who]=game.people.splice(pos,1)
+  const conn=clients.get(who.id)
+  if(conn?.open)conn.send({error:'Už nejsi ve hře.'})
+  clients.delete(who.id)
+  if(pos<game.turn)game.turn--
+  game.turn%=game.people.length
+ }else if(game.phase==='play'&&i===game.turn&&(action==='done'||action==='back')){
+  const id=game.deck.shift()
+  if(action==='back')game.deck.push(id)
+  if(!game.deck.length)game.phase='end'
+  game.turn=(i+1)%game.people.length
+ }else return
+ sync()
+}
+function accept(c){
+ let id
+ c.on('data',d=>{
+  if(!host||!game||!d||!c.open)return
+  if(!id){
+   if(typeof d.id!=='string'||!/^([0-9]{1,10}-){3}[0-9]{1,10}$/.test(d.id))return
+   const name=String(d.name||'').trim().slice(0,20)
+   if(!game.people.some(p=>p.id===d.id)){
+    if(!name||game.people.some(p=>p.name.toLowerCase()===name.toLowerCase()))return c.send({error:'Zvol jinou přezdívku.'})
+    game.people.push({name,id:d.id})
+   }
+   id=d.id;clients.set(id,c);sync()
+  }else if(clients.get(id)===c)apply(game.people.findIndex(p=>p.id===id),d.action,d.rev)
+ })
+ c.on('error',()=>{})
+}
+async function connect(info){
+ const gen=++generation
+ busy=!host
+ status(host?'Připojuji místnost… Hned můžeš hrát na jednom mobilu.':'Připojuji se ke hře…')
+ function failed(){
+  if(gen!==generation)return
+  if(host){
+   status('Hra na jednom mobilu. Připojení dalších hráčů není dostupné.')
+   $('#retry').hidden=false
+  }else{
+   reset()
+   toast('Spojení se nezdařilo. Ověř kód a internet na obou mobilech.')
+  }
+ }
+ clearTimeout(deadline)
+ deadline=setTimeout(failed,15000)
+ try{
+  await loadPeer()
+  if(gen!==generation)return
+  const p=peer=host?new Peer(prefix+game.code,{secure:true}):new Peer(prefix+'guest-'+key(),{secure:true})
+  p.on('error',()=>{if(gen===generation&&!online)failed()})
+  p.on('disconnected',()=>{if(gen===generation&&host){online=false;failed()}})
+  p.on('close',()=>{if(gen===generation&&!host)failed()})
+  if(host)p.on('connection',accept)
+  p.on('open',()=>{
+   if(gen!==generation)return
+   if(host){
+    online=true;clearTimeout(deadline);$('#retry').hidden=true
+    status('Místnost je online. Nech tuto stránku otevřenou.')
+    return
+   }
+   status('Hledám místnost '+info.code+'…');const c=link=p.connect(prefix+info.code,{reliable:true})
+   c.on('open',()=>{status('Čekám na karty…');c.send(info)})
+   c.on('close',failed);c.on('error',failed)
+   c.on('data',x=>{
+    if(gen!==generation)return
+    if(x.error){reset();toast(String(x.error));return}
+    if(x.code!==info.code||!Array.isArray(x.players)||!Number.isInteger(x.count)||!Number.isInteger(x.turn)||!Number.isInteger(x.me))return
+    clearTimeout(deadline);busy=false;online=true;state=x
+    save('current',{info});status('Připojeno ke hře');render()
+   })
+  })
+ }catch{failed()}
+}
+$('#retry').onclick=()=>{
+ generation++;if(peer)peer.destroy()
+ $('#retry').hidden=true;online=false;connect()
+}
+function send(action,more={}){
+ if(busy)return
+ if(action==='leave'){
+  if(!host&&link?.open)link.send({action,rev:state.rev})
+  clients.clear();reset();return
+ }
+ if(host)apply(0,action,state.rev,more.index)
+ else if(link?.open){
+  link.send({action,rev:state.rev});busy=true
+  deadline=setTimeout(()=>{busy=false;render();toast('Čekám na hostitele.')},5000)
+ }else toast('Spojení s hostitelem není dostupné.')
+}
+$('#entry').onsubmit=e=>{
+ e.preventDefault()
+ if(busy)return
+ const name=$('#name').value.trim()
+ if(!name)return toast('Zadej přezdívku.')
+ save('nickname',name)
+ host=!$('#new').hidden
+ if(host){
+  clients.clear()
+  game={code:String(100000+rand()%900000),people:[{name,id:'host'}],special:$('#special').checked,phase:'lobby',turn:0,deck:[],rev:0}
+  sync();connect()
+ }else{
+  const code=$('#code').value
+  let id=read('player'+code+name)||key()
+  save('player'+code+name,id)
+  connect({code,id,name})
+ }
+}
+function shuffle(s){
+ s.deck=cards.map((_,i)=>i).filter(i=>s.special||cards[i][1])
+ for(let i=s.deck.length-1;i;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]
+ }
+ s.turn=0
+ s.phase='play'
+}
+$('#help').onclick=()=>$('dialog').showModal()
+function mode(join){
+ $('#new').hidden=join
+ $('#existing').hidden=!join
+ $('#code').required=join
+ if(join)$('#code').focus()
+ else $('#code').value=''
+}
+$('#join').onclick=()=>mode(true)
+$('#cancel').onclick=()=>mode(false)
+function toast(msg){
+ clearTimeout(notice)
+ const box=$('aside')
+ box.hidden=false
+ box.textContent=msg
+ notice=setTimeout(()=>box.hidden=true,5500)
+}
+function render(){
+ $('#home').hidden=true
+ room.hidden=false
+ const {me,players,turn,phase,card,count,code,special}=state
+ const names=players.map(escapeText)
+ const roster=names.map((n,i)=>'<div class="row"><span>'+(i+1)+'. '+n+(me===i?' (ty)':'')+(i===0?' ★':'')+'</span>'+(!me&&i?'<button class="mini" data-index="'+i+'">Odebrat</button>':'')+'</div>').join('')+'<button class="mini" data-act="leave">Opustit hru</button>'
+ if(phase!=='play'){
+  room.innerHTML='<h2>'+(phase==='end'?'Všechny karty splněny!':'Kód hry')+'</h2><div class="big">'+code+'</div><p>'+(special?84:69)+' karet • Hráči ('+players.length+')</p>'+(!me?'<button class="lime" data-act="start">'+(phase==='end'?'Hrát znovu':'Začít hru')+'</button>':'<b>Čekáme, až '+names[0]+' spustí hru.</b>')+roster
+  return
+ }
+ const [text,n]=card, mine=turn===me
+ const color=['#d2ff54','#69baff','#ff6356','#181818'][n]
+ const glass='<svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3H29L25 33H7Z"/><path fill="currentColor" d="M9 15H23L21 28H11Z"/></svg>'
+ room.innerHTML='<div class="row"><b>Kód '+code+'</b><b>Zbývá '+count+' / '+(special?84:69)+'</b></div><h2>'+(mine?'Jsi na tahu':'Na tahu je '+names[turn])+'</h2><article class="'+(text.length>105?'long':'')+'" style="--color:'+color+';--ink:'+(n===3?'white':'#171717')+'"><b>✦　'+(n?'ÚKOL':'SPECIÁL')+'　✦</b><strong>'+escapeText(text)+'</strong><div>'+(n?glass.repeat(n)+'<small>'+n+(n===1?' panák':' panáky')+'</small>':'✦')+'</div></article>'+(mine?'<div class="actions"><button class="red" data-act="back">← Nesplněno</button><button class="lime" data-act="done">Splněno →</button></div>':'<p>Čekáš na tah hráče.</p>')+'<details><summary>Hráči ('+players.length+')</summary>'+roster+'</details>'
+ if(mine)swipe($('article'))
+}
+room.onclick=e=>{
+ const {act,index}=e.target.dataset
+ if(index&&confirm('Odebrat hráče '+state.players[index]+'?'))send('remove',{index:+index})
+ if(act&&(act!=='leave'||confirm(host?'Ukončit hru pro všechny?':'Opravdu odejít ze hry?')))send(act)
+}
+function swipe(el){
+ let start,id,dx
+ el.onpointerdown=e=>{
+  if(!e.isPrimary||busy)return
+  start=e.clientX;id=e.pointerId;dx=0
+  el.setPointerCapture(id)
+  el.style.transition='none'
+ }
+ el.onpointermove=e=>{
+  if(id!==e.pointerId)return
+  dx=e.clientX-start
+  el.style.transform='translateX('+dx+'px) rotate('+dx/12+'deg)'
+ }
+ el.onpointercancel=el.onpointerup=e=>{
+  if(id!==e.pointerId)return
+  id=null
+  el.style.transition=''
+  if(e.type==='pointerup'&&Math.abs(dx)>el.offsetWidth*.23){
+   el.style.transform='translateX('+Math.sign(dx)*150+'vw)'
+   send(dx>0?'done':'back')
+  }else el.style.transform=''
+ }
+}
+
+$('#name').value=read('nickname')||''
+const saved=read('current')
+if(saved?.game){host=true;game=saved.game;sync();connect()}
+else if(saved?.info){host=false;connect(saved.info)}
+</script></body></html>
