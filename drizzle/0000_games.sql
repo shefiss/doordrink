@@ -1,0 +1,1 @@
+CREATE TABLE games (code TEXT PRIMARY KEY, rev INTEGER, data TEXT, updated INTEGER);

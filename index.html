@@ -1,0 +1,17 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Do or Drink</title><style>/*STYLE*/</style>
+<body><main><header><b id="brand">18+</b><button id="help">?　Pravidla</button></header>
+<section id="home">
+<svg viewBox="0 0 360 172" aria-hidden="true" fill="#171717" stroke="#171717" stroke-width="4" stroke-linejoin="round">
+<defs><path id="spark" d="M0 -15 Q2 -2 12 0 Q2 2 0 15 Q-2 2 -12 0 Q-2 -2 0 -15Z"/></defs>
+<use href="#spark" x="48" y="92"/><use href="#spark" x="297" y="38"/><use href="#spark" transform="translate(321 112) scale(.63)"/>
+<g transform="translate(80 39) rotate(-21 47 64)"><rect width="94" height="126" rx="12" fill="#68baff"/><path d="M10 60L34 23L32 51L50 47L20 93L25 58Z" fill="#fffbed"/></g>
+<g transform="translate(186 39) rotate(21 47 64)"><rect width="94" height="126" rx="12" fill="#ff6356"/><path d="M64 83 Q26 50 46 39Q58 35 64 48Q74 30 85 43Q94 55 64 83Z" fill="#fffbed"/></g>
+<g transform="translate(129 14) rotate(-4 51 67)"><rect width="102" height="137" rx="12"/><rect width="102" height="131" rx="12" fill="#d2ff54"/><circle cx="51" cy="65" r="32" fill="#fffbed"/><path d="M35 69Q51 95 68 69M42 54v7M60 54v7" stroke-linecap="round" fill="none"/><use href="#spark" transform="translate(15 16) scale(.5)"/><use href="#spark" transform="translate(87 115) scale(.5)"/></g></svg>
+<h1>DO <i>or</i> DRINK</h1>
+<form id="entry"><label for="name">Tvoje přezdívka</label><input id="name" maxlength="20" required placeholder="Třeba Šimon" autocomplete="nickname">
+<div id="new"><button class="lime">Vytvořit hru</button><button type="button" id="join">Připojit se kódem</button>
+<label class="check"><input type="checkbox" id="special" checked> Přidat 15 speciálních karet</label></div>
+<div id="existing" hidden><label for="code">Kód hry</label><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000"><button class="lime">Připojit se</button><button id="cancel" type="button">Zpět</button></div></form></section>
+<section id="room" hidden></section><footer>Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
+<dialog><h2>Jak hrát</h2><p>Jeden hráč vytvoří hru. Ostatní otevřou stejnou stránku a zadají jeho šestimístný kód. Hrajete v pořadí připojení.</p><p><b>Doprava ✓</b> Úkol je splněný a karta vypadne ze hry.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p><p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p><p>Rošáda, Eso a Shot mají vlastní pokyny. Potvrď je doprava. Hra končí vyčerpáním balíčku.</p><p>Vše je dobrovolné. Respektujte souhlas ostatních. Úkol i pití můžeš kdykoli odmítnout bez postihu.</p><button class="lime" onclick="this.parentNode.close()">Rozumím</button></dialog>
+<aside role="status" hidden></aside><script>/*APP*/</script></body></html>
