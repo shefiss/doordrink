@@ -55,6 +55,19 @@ aside{z-index:10}
 main{overflow-wrap:anywhere}
 body{overflow-x:clip}
 @media(max-height:700px){#home svg{height:92px}article{min-height:240px;padding:16px}}
+
+fieldset{border:0;padding:0;margin:16px 0;min-width:0}legend{font-size:15px;font-weight:bold;margin-bottom:8px;padding:0}
+.modes{display:flex;gap:10px}.modes label{margin:0;flex:1;cursor:pointer;position:relative}
+.modes input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.modes span{display:block;text-align:center;padding:11px 0;border:2px solid #171717;border-radius:13px;font-size:18px;background:#fffef8}
+.modes input:checked+span{background:#d2ff54;box-shadow:0 3px #171717}
+#spicy:checked+span{background:#ff796b}
+.modes input:checked+span:before{content:'✓  '}
+.modes input:focus-visible+span{outline:3px solid #165db8;outline-offset:3px}
+#modeNote{min-height:34px;margin-bottom:0}
+.tag{background:#d2ff54;border:2px solid;border-radius:16px;padding:5px 10px;font-size:14px}
+.tag.hot{background:#ff796b}
+#home svg{height:clamp(82px,13svh,136px)}
 </style>
 <body><main><header><b id="brand">18+</b><button type="button" id="help">?　Pravidla</button></header>
 <section id="home"><p role="alert" id="boot">Hra se nespustila. Zkus soubor otevřít přímo v Chromu nebo Safari s povoleným JavaScriptem.</p>
@@ -70,19 +83,23 @@ body{overflow-x:clip}
 <div class="add"><input id="name" autocomplete="off" placeholder="Jména hráčů" enterkeyhint="done" maxlength="500"><button id="add">Přidat</button></div>
 <p class="hint">Jména můžeš oddělit čárkami. Hrajete v pořadí, v jakém je zadáš.</p>
 <ol id="list"></ol>
+<fieldset><legend>Balíček karet</legend><div class="modes">
+<label><input name="mode" type="radio" id="normal" checked><span>Normal</span></label>
+<label><input name="mode" type="radio" id="spicy"><span>Spicy</span></label>
+</div><p class="hint" id="modeNote" aria-live="polite"></p></fieldset>
 <label class="check"><input type="checkbox" id="special" checked> Přidat 15 speciálních karet</label>
 <label class="check" id="voiceLabel"><input type="checkbox" id="voice"> Vyvolávat jména nahlas</label>
 <button id="start" class="lime">Začít hru</button></div></section>
 <section id="room" hidden aria-live="polite"></section>
-<footer>v4.0 • Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
+<footer>v4.2 • Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
 <dialog><h2>Jak hrát</h2><p>Zadejte jména alespoň dvou hráčů. Telefon si předávejte podle jména na displeji. Každý hráč si svou kartu odkryje sám.</p>
 <p><b>Doprava ✓</b> Splněná karta se vyřadí.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p>
 <p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p>
-<p>Rošáda, Eso a Shot mají vlastní pokyny. Rošáda mění místa k sezení, pořadí tahů zůstává stejné.</p>
+<p>Normal obsahuje hravé výzvy bez intimních úkolů. Spicy kombinuje původní karty s novými otázkami a flirtovacími scénkami. Oba balíčky mají 150 úkolů a 15 volitelných speciálních karet. V Normal je místo karty Shot společný přípitek. Rošáda mění místa k sezení, pořadí tahů zůstává stejné.</p>
 <p>Úkol i pití může kdokoli odmítnout bez postihu. Vždy respektujte souhlas ostatních.</p>
 <button class="lime" id="close">Rozumím</button></dialog>
 <aside role="status" hidden></aside>
-<script>const cards=[
+<script>const spicyCards=[
  [
   "Sepiš všechny svoje ex v abecedním pořadí.",
   1
@@ -418,8 +435,994 @@ body{overflow-x:clip}
  [
   "SHOT Všichni si dají panáka",
   0
+ ],
+ [
+  "Která úplně obyčejná činnost ti na druhých připadá nečekaně přitažlivá?",
+  1
+ ],
+ [
+  "Předveď pohled, kterým dáváš najevo zájem, a pak ukaž, jak podle tebe ve skutečnosti vypadá.",
+  1
+ ],
+ [
+  "Řekni nejhorší balicí hlášku, která by na tebe možná fungovala.",
+  1
+ ],
+ [
+  "Popiš své ideální první rande pomocí tří částek. Řekni, za co bys je utratil/a.",
+  1
+ ],
+ [
+  "Která fiktivní postava byla tvoje první velká láska? Čím tě dostala?",
+  1
+ ],
+ [
+  "Zkus svůdně přečíst větu „Vaše zásilka byla uložena do výdejního boxu.“",
+  1
+ ],
+ [
+  "Který módní prohřešek bys dokázal/a na rande okamžitě odpustit a který ani náhodou?",
+  1
+ ],
+ [
+  "Vymysli jméno pro svůj parfém na první rande a prozraď, čím by voněl.",
+  1
+ ],
+ [
+  "Řekni, podle čeho na tobě kamarádi poznají, že se ti někdo líbí.",
+  1
+ ],
+ [
+  "Ukaž, jak nenápadně kontroluješ, jestli si tě někdo všiml na druhém konci místnosti.",
+  1
+ ],
+ [
+  "Které tři drobnosti by ti udělaly větší radost než velké romantické gesto?",
+  1
+ ],
+ [
+  "Přiznej jednu věc, kterou na začátku seznamování schválně předstíráš, že tě baví. Pokud žádnou, řekni, co bys předstírat nedokázal/a.",
+  1
+ ],
+ [
+  "Vymysli první zprávu pro někoho, kdo má na profilu jen fotku svého psa.",
+  1
+ ],
+ [
+  "Předveď, jak bys reagoval/a na zprávu „Spíš?“ ve dvě ráno od někoho, kdo se ti líbí.",
+  1
+ ],
+ [
+  "Řekni svou největší slabost pro určitý typ hlasu, úsměvu nebo pohledu.",
+  1
+ ],
+ [
+  "Popiš svůj nejlepší outfit na rande od bot až po poslední doplněk.",
+  1
+ ],
+ [
+  "Která věta by zkazila romantickou chvíli během jediné vteřiny? Přednes ji s vážnou tváří.",
+  1
+ ],
+ [
+  "Přiznej, jestli si někdy dopředu nacvičuješ odpověď na zprávu. Jednu ukázkovou odpověď přehraj.",
+  1
+ ],
+ [
+  "Vyber hráče a pochval na něm detail, kterého si podle tebe málokdo všimne.",
+  1
+ ],
+ [
+  "Co by se muselo stát, abys po prvním rande napsal/a jako první ještě cestou domů?",
+  1
+ ],
+ [
+  "Předveď dva různé způsoby, jak nabídnout někomu poslední hranolku. Jednou kamarádsky a jednou jako flirt.",
+  1
+ ],
+ [
+  "Řekni, kterou svou vlastnost bys v seznamovacím profilu nejradši napsal/a drobným písmem.",
+  1
+ ],
+ [
+  "Vymysli pozvánku na rande, která začíná slovy „Možná je to špatný nápad, ale…“",
+  1
+ ],
+ [
+  "Vyjmenuj tři místa, kde by tě vůbec nenapadlo hledat lásku, ale seznámení by tě potěšilo.",
+  1
+ ],
+ [
+  "Jakou přezdívku od partnera bys doma snesl/a, ale na veřejnosti rozhodně ne?",
+  1
+ ],
+ [
+  "Předveď svou reakci, kdyby ti někdo po prvním rande poslal pozvánku do rodinné skupiny.",
+  1
+ ],
+ [
+  "Jaký malý projev pozornosti tě naposledy přiměl červenat se? Jména vynech.",
+  1
+ ],
+ [
+  "Vymysli osobní inzerát o třech větách. V každé prozraď jednu svou skutečnou nedokonalost a udělej z ní přednost.",
+  2
+ ],
+ [
+  "Přehraj nahlas rozhovor mezi tvým srdcem a rozumem, když ti po půl roce napíše dávná známost.",
+  2
+ ],
+ [
+  "Pověz o chvíli, kdy sis spletl/a zdvořilost s flirtováním nebo naopak. Pokud tě nic nenapadá, zahraj takovou scénku.",
+  2
+ ],
+ [
+  "Ukaž, jak bys pozval/a někoho na rande, kdyby ti hlas přeskakoval mezi sebevědomým moderátorem a nervózním začátečníkem.",
+  2
+ ],
+ [
+  "Řekni tři lichotky bez zmínky o vzhledu. První má být milá, druhá vtipná a třetí odvážná.",
+  2
+ ],
+ [
+  "Nech si od hráče po levici vybrat obyčejný předmět. Vyprávěj, jak vás právě tenhle předmět svedl dohromady.",
+  2
+ ],
+ [
+  "Za 20 vteřin vymysli pět způsobů, jak dát najevo zájem bez jediného doteku.",
+  2
+ ],
+ [
+  "Představ si, že ti na rande dorazí někdo v kostýmu dinosaura. Přivítej ho a navrhni změnu programu.",
+  2
+ ],
+ [
+  "Řekni jednu věc, na kterou ve vztahu žárlíš, i když víš, že je to trochu směšné. Pokud nežárlíš, popiš hranici své důvěry.",
+  2
+ ],
+ [
+  "Zkus někoho pozvat k sobě domů pomocí jediné věty, ve které bude slovo „bramborák“. Nic neposílej.",
+  2
+ ],
+ [
+  "Předveď ranní odchod z bytu, kde nechceš nikoho vzbudit. U dveří zjistíš, že máš na sobě cizí boty.",
+  2
+ ],
+ [
+  "Vymysli dvě zprávy po stejném rande. Jednu pro nejlepšího kamaráda a druhou pro člověka, se kterým jsi na tom rande byl/a.",
+  2
+ ],
+ [
+  "Prozraď, které tři věci bys chtěl/a vědět o protějšku před první společnou dovolenou.",
+  2
+ ],
+ [
+  "Hráč po pravici ti zadá povolání. Použij jeho odborný slovník ke dvěma originálním balicím hláškám.",
+  2
+ ],
+ [
+  "Řekni nahlas větu, kterou bys chtěl/a slyšet po hádce. Pak ji zkus říct tak, aby zněla jako začátek další hádky.",
+  2
+ ],
+ [
+  "Předveď, jak bys před rodiči vysvětloval/a, že jste se poznali při útěku z úplně jiných schůzek.",
+  2
+ ],
+ [
+  "Vymysli tři nenápadné signály, kterými bys kamarádovi z vedlejšího stolu naznačil/a, že potřebuješ zachránit z rande.",
+  2
+ ],
+ [
+  "Řekni, co by na tebe prozradil tvůj polštář, kdyby uměl mluvit. Přidej svou obhajobu.",
+  2
+ ],
+ [
+  "Přehraj první společný nákup nábytku. Jeden chce romantickou ložnici, druhý kulečník. Zahraj oba.",
+  2
+ ],
+ [
+  "Doplň větu „Vypadáš jako někdo, kdo…“ třemi různými způsoby. Každý musí znít jako pozvání na jiný typ rande.",
+  2
+ ],
+ [
+  "Vymysli pro svůj milostný život tři názvy epizod seriálu. Ostatní vyberou jednu a ty převyprávíš děj bez jmen.",
+  2
+ ],
+ [
+  "Ukaž tři fáze čtení zprávy „Musíme si promluvit“. Na konci se dozvíš, že jde o výběr pizzy.",
+  2
+ ],
+ [
+  "Popiš, jak by vypadala tvoje vysněná první pusa. Nesmíš použít slova „pusa“, „polibek“, „rty“ ani „romantika“.",
+  2
+ ],
+ [
+  "Předveď, jak se na večírku snažíš zapůsobit na někoho, kdo si myslí, že tam pracuješ jako obsluha.",
+  2
+ ],
+ [
+  "Řekni dvě věci, které tě na prvním rande znervózňují, a jednu, která tě spolehlivě uklidní.",
+  2
+ ],
+ [
+  "Zkus 15 vteřin flirtovat s odrazem v displeji. Vydrž bez smíchu a nepoužívej žádná slova.",
+  2
+ ],
+ [
+  "Navrhni romantický večer za maximálně sto korun. Zahrň večeři, zábavu i jedno překvapení.",
+  2
+ ],
+ [
+  "Prones třicetivteřinové vyznání lásky svému největšímu zlozvyku. Na konci se s ním rozejdi.",
+  3
+ ],
+ [
+  "Nech ostatní zvolit tři naprosto neromantická slova. Použij je v žádosti o ruku, která má působit dojemně.",
+  3
+ ],
+ [
+  "Vyprávěj o svém největším seznamovacím trapasu jako o úspěchu, za který sis zasloužil/a medaili. Skutečná jména vynech.",
+  3
+ ],
+ [
+  "Zahraj ve třech krátkých scénách vztah dvou lidí, kteří spolu umějí komunikovat jen větou „Máš nabíječku?“",
+  3
+ ],
+ [
+  "Ostatní ti zadají místo a jednu překážku. Zahraj závěr romantického filmu, ve kterém se hlavní postavy minou o deset vteřin.",
+  3
+ ],
+ [
+  "Vymysli a přednes svatební slib, ve kterém upřímně přiznáš tři své nejotravnější domácí návyky.",
+  3
+ ],
+ [
+  "Po dobu 30 vteřin mluv jako moderátor seznamovací reality show, ze které tě právě vyřadili. Vysvětli, proč si zasloužíš druhou šanci.",
+  3
+ ],
+ [
+  "Předveď tři verze stejné hlasovky pro svou tajnou lásku. První si nacvičuješ, druhou omylem odešleš a třetí zachraňuješ situaci. Vše jen nanečisto.",
+  3
+ ],
+ [
+  "Řekni jednu hranici, kterou bys už kvůli vztahu neposunul/a. Pak předveď, jak bys ji srozumitelně vysvětlil/a na rande.",
+  3
+ ],
+ [
+  "Vyber si dobrovolníka. Veďte 30 vteřin rozhovor na prvním rande jen pomocí otázek. Bez dobrovolníka zahraj obě role.",
+  3
+ ],
+ [
+  "Přednes obhajobu před soudem, který tě viní z příliš dlouhého odepisování na zprávy. Předlož dva důkazy a předvolej fiktivního svědka.",
+  3
+ ],
+ [
+  "Zahraj scénku, ve které se na rande naslepo setkají dvě tvoje vlastnosti. Jedna chce závazek, druhá chce zmizet oknem.",
+  3
+ ],
+ [
+  "Předveď třicetivteřinovou lekci svádění pro úplné začátečníky. Každou svou radu vzápětí předveď tím nejhorším možným způsobem.",
+  3
+ ],
+ [
+  "Nech hráče po levici vymyslet důvod k rozchodu. Zkus se elegantně rozejít a přitom v každé větě použij název nějaké zeleniny. Vydrž čtyři věty.",
+  3
+ ],
+ [
+  "Představ si, že máš poslední minutu před odjezdem vlaku. Řekni člověku na nástupišti, co k němu cítíš, bez slov „láska“, „miluju“ a „chybět“.",
+  3
+ ],
+ [
+  "Vymysli romantickou scénu v samoobslužné prádelně. Zahraj obě postavy i pračku, která je pořád přerušuje.",
+  3
+ ],
+ [
+  "Přiznej jednu věc, kterou se při flirtování snažíš skrýt. Předveď, jak to vypadá, když se ti to vůbec nedaří.",
+  3
+ ],
+ [
+  "Vystup na tiskové konferenci jménem svého srdce. Ostatní ti položí tři otázky na téma láska. Odpovídej úředně a bez skutečných jmen.",
+  3
+ ],
+ [
+  "Předveď, jak se připravuješ na první rande, když máš přesně 20 vteřin, dvě různé ponožky a velké sebevědomí.",
+  3
+ ],
+ [
+  "Nech ostatní vybrat běžnou domácí práci. Vymysli k ní krátkou flirtovací choreografii se třemi pohyby a závěrečnou pózou.",
+  3
+ ],
+ [
+  "Vymysli čtyři pravidla pro randění s tebou. Tři mají být pravdivá a jedno vymyšlené. Po hlasování odhal, které neplatí.",
+  3
+ ],
+ [
+  "Převyprávěj stejný večer dvakrát. Poprvé jako nejlepší rande svého života, podruhé jako naprostou katastrofu. Události musí zůstat stejné.",
+  3
+ ],
+ [
+  "Ostatní ti určí tři emoce. Přecházej mezi nimi během jednoho vyznání citů, aniž kteroukoliv emoci pojmenuješ.",
+  3
+ ],
+ [
+  "Předveď telefonát s kamarádem, který ti radí, jak odpovědět na srdíčko ve zprávě. Zahraj i kamaráda, který všechno zbytečně komplikuje.",
+  3
+ ],
+ [
+  "Popiš svůj ideální vztah jako nabídku zájezdu. Zmiň hlavní atrakci, skryté náklady i důvod, proč se hosté rádi vracejí.",
+  3
+ ],
+ [
+  "Řekni krátký romantický monolog. Hráč po pravici dvakrát zavolá „střih“ a ty musíš poslední větu pokaždé zopakovat odvážněji.",
+  3
+ ],
+ [
+  "Předveď minutové finále seznamovací soutěže. Rozhoduješ se mezi klidem, dobrodružstvím a pořádným spánkem. Každému dej prostor a pak vyber vítěze.",
+  3
  ]
 ];
+const normalCards=[
+ [
+  "Předveď zvuk, který by tě ráno spolehlivě vytáhl z postele.",
+  1
+ ],
+ [
+  "Vymysli přezdívku pro svůj telefon a vysvětli, čím si ji zasloužil.",
+  1
+ ],
+ [
+  "Pouze obličejem ukaž, že ti v restauraci právě přinesli účet za celý stůl.",
+  1
+ ],
+ [
+  "Řekni hráči po levici, v čem by podle tebe vyhrál mistrovství světa.",
+  1
+ ],
+ [
+  "Jmenuj tři věci, které by sis vzal/a na výlet na Měsíc. Jedna musí být úplně zbytečná.",
+  1
+ ],
+ [
+  "Představ se jako moderátor počasí a ohlas dnešní náladu u stolu.",
+  1
+ ],
+ [
+  "Předveď beze slov, jak se kočka rozhoduje, jestli chce dovnitř, nebo ven.",
+  1
+ ],
+ [
+  "Řekni, jak by se jmenoval film o tvém dnešním dni.",
+  1
+ ],
+ [
+  "Vyber si jednu barvu a do deseti vteřin najdi v okolí tři věci té barvy.",
+  1
+ ],
+ [
+  "Vymysli novou příchuť zmrzliny podle posledního jídla, které jsi měl/a.",
+  1
+ ],
+ [
+  "Ukaž rukama velikost největší ryby, kterou jsi nikdy nechytil/a. Přidej k tomu jednu rybářskou lež.",
+  1
+ ],
+ [
+  "Řekni své křestní jméno pozpátku.",
+  1
+ ],
+ [
+  "Předveď tři různé druhy smíchu.",
+  1
+ ],
+ [
+  "Kterou úplně obyčejnou činnost bys chtěl/a umět na olympijské úrovni? Předveď vítězné gesto.",
+  1
+ ],
+ [
+  "Najdi v místnosti předmět, který tě nejvíc vystihuje. Řekni proč.",
+  1
+ ],
+ [
+  "Zkus co nejvěrněji napodobit zvuk startujícího auta v zimě.",
+  1
+ ],
+ [
+  "Vymysli pro naši partu název kapely a řekni, na co bys v ní hrál/a.",
+  1
+ ],
+ [
+  "Popiš svou ideální snídani přesně pěti slovy.",
+  1
+ ],
+ [
+  "Předveď pózu, kterou by měla tvoje socha na náměstí. Vydrž pět vteřin.",
+  1
+ ],
+ [
+  "Prozraď, které jídlo ti chutná v kombinaci, nad kterou ostatní kroutí hlavou.",
+  1
+ ],
+ [
+  "Vymysli pro hráče po pravici superschopnost, která funguje jen v pondělí.",
+  1
+ ],
+ [
+  "Udělej z prstů malou loutku a nech ji pozdravit ostatní.",
+  1
+ ],
+ [
+  "Řekni „mám hlad“ jako robot, operní pěvec a unavený rodič.",
+  1
+ ],
+ [
+  "Vymysli slavnostní přípitek na něco, co stojí na stole.",
+  1
+ ],
+ [
+  "Během 15 vteřin vyjmenuj pět věcí, které se vejdou do kapsy a začínají na P.",
+  2
+ ],
+ [
+  "Pantomimou předveď povolání. Někdo z ostatních ho musí do půl minuty uhodnout.",
+  2
+ ],
+ [
+  "Prodej ostatním neviditelný deštník. Uveď tři důvody, proč je lepší než obyčejný.",
+  2
+ ],
+ [
+  "Popiš pizzu bez slov „sýr“, „těsto“, „rajče“ a „kulatá“. Ostatní hádají, o jaké jídlo jde.",
+  2
+ ],
+ [
+  "Nech si od hráče po levici zadat zvíře. Předveď, jak by si objednalo v kavárně.",
+  2
+ ],
+ [
+  "Řekni třikrát rychle za sebou „Šel pštros s pštrosicí a pštrosáčaty“.",
+  2
+ ],
+ [
+  "Vymysli krátký příběh, ve kterém se objeví ponožka, starosta a ztracený klíč.",
+  2
+ ],
+ [
+  "Předveď zpomalený vítězný doběh do cíle včetně rozhovoru po závodě.",
+  2
+ ],
+ [
+  "Zahraj obě strany telefonátu mezi člověkem a jeho ztraceným kufrem. Každý musí říct dvě věty.",
+  2
+ ],
+ [
+  "Nech ostatní vybrat dvě běžná slova. Vymysli větu, která je obsahuje a zní jako životní moudro.",
+  2
+ ],
+ [
+  "Zkus během 20 vteřin rozesmát hráče po pravici. Dotýkat se ho nesmíš.",
+  2
+ ],
+ [
+  "Vymysli tři nové názvy pro obyčejnou lžíci. Jeden musí znít luxusně.",
+  2
+ ],
+ [
+  "Popiš děj známé pohádky ze strany záporné postavy. Ostatní mají tři pokusy na uhodnutí.",
+  2
+ ],
+ [
+  "Vytleskej krátký rytmus. Nauč ho všechny tak, aby ho dvakrát zopakovali společně.",
+  2
+ ],
+ [
+  "Po dobu 20 vteřin komentuj dění v místnosti jako napínavý fotbalový zápas.",
+  2
+ ],
+ [
+  "Vyjmenuj měsíce od prosince do ledna bez jediné chyby.",
+  2
+ ],
+ [
+  "Předveď tři různé způsoby, jak nenápadně odejít z nudné porady.",
+  2
+ ],
+ [
+  "Hráč po pravici ti položí tři otázky. Na každou odpověz otázkou.",
+  2
+ ],
+ [
+  "Vymysli čtyřřádkovou básničku o něčem, co máš právě na sobě.",
+  2
+ ],
+ [
+  "Předveď pomocí rukou a zvuků přípravu kávy od mletí zrnek po první doušek.",
+  2
+ ],
+ [
+  "Vysvětli mimozemšťanovi, jak funguje výtah. Nesmíš použít slova „nahoru“ ani „dolů“.",
+  2
+ ],
+ [
+  "Dej ostatním dvě pravdivé informace o sobě a jednu smyšlenou. Nech je hlasovat a odhal lež.",
+  2
+ ],
+ [
+  "Během 15 vteřin vyjmenuj pět měst, každé z jiné země.",
+  2
+ ],
+ [
+  "Vymysli a předveď tři taneční pohyby, které zvládneš vsedě. Každý pojmenuj.",
+  2
+ ],
+ [
+  "Hráč po levici vybere předmět. Vysvětli, proč by právě on měl být příštím prezidentem.",
+  2
+ ],
+ [
+  "Řekni jednu větu postupně jako nadšenou zprávu, přísné varování a velké tajemství.",
+  2
+ ],
+ [
+  "Zopakuj své jméno a jména dalších dvou lidí, jako bys ohlašoval/a nástup boxerů do ringu.",
+  2
+ ],
+ [
+  "Minutu vyprávěj o svém vysněném výletu. Kdykoli někdo tleskne, změň dopravní prostředek. Ostatní smějí tlesknout třikrát.",
+  3
+ ],
+ [
+  "Nech si zadat tři nesouvisející předměty. Během 30 vteřin z nich vymysli jeden vynález a předveď, jak se používá.",
+  3
+ ],
+ [
+  "Odpověz na pět rychlých otázek ostatních. Nesmíš říct „ano“, „ne“, „jo“ ani „jasně“.",
+  3
+ ],
+ [
+  "Předveď beze slov tři sporty za sebou. Ostatní musí všechny tři poznat do 45 vteřin.",
+  3
+ ],
+ [
+  "Zahraj scénku, ve které se budík, polštář a peřina hádají, kdo může za tvůj pozdní příchod. Každému dej jiný hlas.",
+  3
+ ],
+ [
+  "Vymysli šest vět jednoho příběhu. První začne na A, druhá na B a tak dál až po F.",
+  3
+ ],
+ [
+  "Představ ostatním svůj nový parfém s vůní smažené cibule. Vymysli název, slogan a zahraj třicetivteřinovou reklamu.",
+  3
+ ],
+ [
+  "Zkus 30 vteřin mluvit o víkendu bez použití slov „já“, „jsem“ a „byl“. Ostatní hlídají i slovo „byla“.",
+  3
+ ],
+ [
+  "Nech ostatní postupně říct šest různých slov. Zopakuj je ve stejném pořadí a pak pozpátku.",
+  3
+ ],
+ [
+  "Zahraj televizní zprávy o tom, že zmizela všechna levá kolečka nákupních vozíků. Přidej rozhovor se svědkem.",
+  3
+ ],
+ [
+  "Nakresli prstem do vzduchu tři jednoduché obrázky. Ostatní musí do minuty uhodnout alespoň dva.",
+  3
+ ],
+ [
+  "Vyjmenuj za 30 vteřin deset zvířat. Každé musí začínat jiným písmenem.",
+  3
+ ],
+ [
+  "Vymysli pohádku na půl minuty. Začni větou „Drak dneska neměl náladu“ a skonči slovy „a proto máme v kuchyni trampolínu“.",
+  3
+ ],
+ [
+  "Zahraj porotu kuchařské soutěže. Ochutnej pomyslnou polévku a třemi různými hlasy jí dej tři úplně odlišná hodnocení.",
+  3
+ ],
+ [
+  "Vysvětli čištění zubů jako bezpečnostní instrukce před startem letadla. Zapoj i názornou ukázku a vydrž 30 vteřin.",
+  3
+ ],
+ [
+  "Vymysli pro každé písmeno slova KARTA jedno slovo tak, aby dohromady vznikla smysluplná věta.",
+  3
+ ],
+ [
+  "Předveď stejnou situaci jako horor, romantickou komedii a dokument o přírodě. Situace je prostá. Došel toaletní papír.",
+  3
+ ],
+ [
+  "Prones půlminutovou děkovnou řeč za cenu pro nejlepšího otvírače dveří. Poděkuj nejméně třem lidem a jedné klice.",
+  3
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ROŠÁDA! Všichni si vymění místa",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "ESO Toto kolo se ti vyhnul úkol",
+  0
+ ],
+ [
+  "PŘÍPITEK! Společně si připijte tím, co vám chutná. Klidně vodou.",
+  0
+ ],
+ [
+  "PŘÍPITEK! Společně si připijte tím, co vám chutná. Klidně vodou.",
+  0
+ ],
+ [
+  "PŘÍPITEK! Společně si připijte tím, co vám chutná. Klidně vodou.",
+  0
+ ],
+ [
+  "PŘÍPITEK! Společně si připijte tím, co vám chutná. Klidně vodou.",
+  0
+ ],
+ [
+  "Zavři oči a řekni, jakou barvu má oblečení hráče po levici.",
+  1
+ ],
+ [
+  "Vymysli jméno pro nejbližší pokojovou rostlinu. Pokud tu žádná není, pojmenuj židli.",
+  1
+ ],
+ [
+  "Ukaž, jak by sis nasadil/a korunu, kdyby vážila dvacet kilo.",
+  1
+ ],
+ [
+  "Která tři slova by měl znát turista, aby přežil víkend s vaší partou?",
+  1
+ ],
+ [
+  "Nakresli do vzduchu podpis svou bradou.",
+  1
+ ],
+ [
+  "Předveď zvuk, který by měly vydávat dveře při tvém příchodu.",
+  1
+ ],
+ [
+  "Najdi dvě věci, které mají dohromady přesně šest rohů.",
+  1
+ ],
+ [
+  "Řekni nejhorší možný název pro cestovní kancelář.",
+  1
+ ],
+ [
+  "Pochval nejbližší kus nábytku, jako by ti právě zachránil život.",
+  1
+ ],
+ [
+  "Vymysli, co si o vás právě teď myslí sousedé.",
+  1
+ ],
+ [
+  "Ukaž, jak se vítají dva tučňáci v obleku.",
+  1
+ ],
+ [
+  "Popiš své poslední tři hodiny pomocí tří citoslovcí.",
+  1
+ ],
+ [
+  "Vyjmenuj čtyři věci, které se dají dělat ve frontě bez telefonu.",
+  1
+ ],
+ [
+  "Vymysli přání k narozeninám pro člověka, který slaví každé úterý.",
+  1
+ ],
+ [
+  "Udělej z rukou brýle a řekni, co díky nim vidíš navíc.",
+  1
+ ],
+ [
+  "Který domácí spotřebič by byl nejhorší spolubydlící? Obhaj svůj výběr.",
+  1
+ ],
+ [
+  "Ukaž svou reakci, kdybys v kapse našel/a lístek na včerejší koncert.",
+  1
+ ],
+ [
+  "Řekni, jaké dvě věci bys zakázal/a na jeden den, kdybys byl/a starostou.",
+  1
+ ],
+ [
+  "Vymysli novou disciplínu pro zimní olympiádu v obýváku.",
+  1
+ ],
+ [
+  "Vyber předmět v dosahu a použij ho třemi různými způsoby jako módní doplněk.",
+  1
+ ],
+ [
+  "Řekni tři důvody, proč by měl víkend začínat už ve středu.",
+  1
+ ],
+ [
+  "Zkus se jednou rukou podrbat na hlavě a druhou si současně kroužit po břiše.",
+  1
+ ],
+ [
+  "Vymysli název autobiografie hráče po pravici.",
+  1
+ ],
+ [
+  "Předveď svůj výraz při odemykání telefonu obličejem těsně po probuzení.",
+  1
+ ],
+ [
+  "Vyslov jméno zvířete tak pomalu, aby ho ostatní poznali dřív, než ho dořekneš.",
+  1
+ ],
+ [
+  "Nauč ostatní jeden výraz, který se používá u vás doma, a vysvětli jeho význam.",
+  1
+ ],
+ [
+  "Zvol si nový svátek a předveď, jaký zvyk se při něm dodržuje.",
+  1
+ ],
+ [
+  "Hráč po pravici udělá tři gesta. Zopakuj je v opačném pořadí.",
+  2
+ ],
+ [
+  "Jmenuj během 20 vteřin šest druhů ovoce bez písmene A v názvu.",
+  2
+ ],
+ [
+  "Přelož „Kdo jinému jámu kopá, sám do ní padá“ do řeči sportovního trenéra.",
+  2
+ ],
+ [
+  "Najdi v místnosti dvě věci a během 15 vteřin vysvětli, co mají společného s ponorkou.",
+  2
+ ],
+ [
+  "Předveď otevírání sáčku chipsů v úplně tichém kině. Ostatní dělají zvukové efekty.",
+  2
+ ],
+ [
+  "Hráč po levici ti dá první slovo. Vytvoř slovní fotbal o šesti slovech úplně sám/sama.",
+  2
+ ],
+ [
+  "Zarecituj nákupní seznam o pěti položkách jako napínavou detektivku.",
+  2
+ ],
+ [
+  "Ukaž hodiny vlastníma rukama. Ostatní musí správně přečíst dva různé časy.",
+  2
+ ],
+ [
+  "Vymysli heslo do tajného klubu. Každé ze čtyř slov musí začínat na stejné písmeno.",
+  2
+ ],
+ [
+  "Přesvědč hráče po pravici, aby ti na výlet do pouště půjčil sáňky.",
+  2
+ ],
+ [
+  "Předveď, jak si robot poprvé v životě zouvá botu. V půlce mu dojdou baterky.",
+  2
+ ],
+ [
+  "Popiš známý film pomocí tří podstatných jmen. Ostatní mají tři tipy.",
+  2
+ ],
+ [
+  "Vymysli varování na obal obyčejné vody, které zní děsivě, ale je pravdivé.",
+  2
+ ],
+ [
+  "Nech si od ostatních vybrat dvě země. Jmenuj ke každé jedno město a jedno typické jídlo.",
+  2
+ ],
+ [
+  "Vyzvi hráče po levici na kámen, nůžky, papír. Před každým ze tří hodů řekni, co podle tebe ukáže. Alespoň jednou se tref.",
+  2
+ ],
+ [
+  "Řekni větu o sedmi slovech. Pak z ní postupně ubírej poslední slovo, dokud nezbude jen první.",
+  2
+ ],
+ [
+  "Mluv 20 vteřin jako průvodce muzeem, jehož nejcennějším exponátem je tvoje bota.",
+  2
+ ],
+ [
+  "Předveď tři fáze čekání na opožděný vlak. Použít můžeš jen slovo „už“.",
+  2
+ ],
+ [
+  "Vyjmenuj pět věcí, které plavou na vodě, a pět věcí, které jdou ke dnu.",
+  2
+ ],
+ [
+  "Zahraj zvukovou kulisu bouřky od první kapky po poslední zahřmění.",
+  2
+ ],
+ [
+  "Vymysli tři výmluvy pro pozdní příchod na vlastní překvapení. Každá musí zahrnovat jiné zvíře.",
+  2
+ ],
+ [
+  "Zkus odhadnout 15 vteřin se zavřenýma očima. Jiný hráč měří čas. Tolerance jsou dvě vteřiny.",
+  2
+ ],
+ [
+  "Předveď bez mluvení, že sis právě sedl/a na čerstvě natřenou lavičku a máš za minutu pracovní pohovor.",
+  2
+ ],
+ [
+  "Vyjmenuj pozpátku dny v týdnu. Po každém dni přidej jídlo na stejné počáteční písmeno.",
+  2
+ ],
+ [
+  "Nech si vybrat tři písmena. Vymysli z nich zkratku legračního úřadu a řekni, co řeší.",
+  2
+ ],
+ [
+  "Vysvětli pravidla schovávané tak, jako by šlo o přísně tajnou vojenskou operaci.",
+  2
+ ],
+ [
+  "S hráčem po pravici počítejte střídavě do dvaceti. Místo každého násobku tří oba tleskněte.",
+  2
+ ],
+ [
+  "Vyjmenuj za půl minuty osm evropských států a ke každému přidej hlavní město.",
+  3
+ ],
+ [
+  "Ostatní ti zadají obyčejný problém. Nabídni řešení jako pirát, vědec a pohádková víla. Každý mluví nejméně dvě věty.",
+  3
+ ],
+ [
+  "Předveď živý návod na složení prostěradla s gumou. Hráč po levici je tvůj tlumočník do vymyšleného jazyka.",
+  3
+ ],
+ [
+  "Řekni čísla od 30 do 1. Místo každého čísla s dvojkou řekni „žába“. Při chybě začni znovu, máš dva pokusy.",
+  3
+ ],
+ [
+  "Zvol si libovolný předmět. Ostatní ti položí pět otázek a ty musíš odpovídat z jeho pohledu, aniž prozradíš, co jsi.",
+  3
+ ],
+ [
+  "Se spoluhráčem vyprávějte příběh střídavě po jednom slově. Do 30 slov se musíte dostat od „Včera“ k „banán“.",
+  3
+ ],
+ [
+  "Po dobu 30 vteřin udržuj kamennou tvář. Ostatní se tě snaží rozesmát jen zvuky.",
+  3
+ ],
+ [
+  "Jmenuj tři zvířata, tři jídla a tři města na písmeno K. Máš 30 vteřin.",
+  3
+ ],
+ [
+  "Vymysli krátký proslov na rozloučenou s posledním kouskem pizzy. Musí obsahovat vzpomínku, slib a minutu ticha zkrácenou na pět vteřin.",
+  3
+ ],
+ [
+  "Předveď dopravní zácpu jen pomocí hlasu. Rozlišit musí jít autobus, kolo, sanitka a naštvaný chodec.",
+  3
+ ],
+ [
+  "Zkus během minuty najít pět českých slov, která se čtou stejně zepředu i zezadu. Jména se počítají.",
+  3
+ ],
+ [
+  "Ostatní ti zvolí pohádku. Převyprávěj ji ve čtyřech větách od konce k začátku.",
+  3
+ ],
+ [
+  "Hráč po pravici předvede pět různých pohybů. Zopakuj celou sestavu dvakrát, podruhé dvojnásobnou rychlostí.",
+  3
+ ],
+ [
+  "Improvizuj tiskovou konferenci po prohře v soutěži o nejlepší bramborový salát. Odpověz na tři otázky novinářů bez obviňování poroty.",
+  3
+ ],
+ [
+  "Zkus přečíst nahlas tuto větu s každým slovem pozpátku. „Malá kočka doma hlídá velký modrý stan.“",
+  3
+ ],
+ [
+  "Řekni pět vět o tom, co se stane zítra. Každá musí mít přesně pět slov.",
+  3
+ ],
+ [
+  "Vyber si známou osobnost. Ostatní mají osm otázek, aby ji uhodli. Odpovídat můžeš jen kývnutím nebo zavrtěním hlavy.",
+  3
+ ],
+ [
+  "Předveď v jedné minutě celý rok. Každý měsíc musí mít vlastní gesto a nesmíš mluvit.",
+  3
+ ],
+ [
+  "Vymysli krátkou bajku, ve které vystupuje vysavač a mravenec. Ponaučení musí být přesně čtyřslovné.",
+  3
+ ],
+ [
+  "Přesvědč ostatní, že jsi cestovatel z roku 2300. Popiš dopravu, školu a jednu věc, která se za celou dobu vůbec nezměnila.",
+  3
+ ],
+ [
+  "Předstírej, že jsi hlasová navigace pro člověka, který si jde pro sklenici vody. Dvakrát musíš přepočítat trasu.",
+  3
+ ],
+ [
+  "Řekni osm slov, která začínají a končí stejným písmenem. Na každé další slovo máš deset vteřin.",
+  3
+ ],
+ [
+  "Předveď soutěž dvou kouzelníků. První všechno zmenšuje, druhý zvětšuje. Zahraj i překvapeného diváka.",
+  3
+ ],
+ [
+  "Vytvoř pětičlennou rodinu, ve které mají všichni jména na B. Představ každého jménem, povoláním a jedním zlozvykem na B.",
+  3
+ ],
+ [
+  "Po dobu 30 vteřin komentuj neviditelný tenisový zápas. Při každém úderu změň hlas a na konci vyhlas vítěze.",
+  3
+ ],
+ [
+  "Nech někoho určit písmeno kromě Q, W, X a Y. Do minuty vymysli jméno, město, zvíře, věc a povolání na toto písmeno. Máš jednu výměnu.",
+  3
+ ],
+ [
+  "Zorganizuj živou fotografii, na které všichni ztuhnete jako posádka potápějící se lodi. Každému přiděl jinou roli a vydržte deset vteřin.",
+  3
+ ]
+]
 const $=s=>document.querySelector(s)
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const room=$('#room')
@@ -429,6 +1432,20 @@ const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in wind
 $('#voiceLabel').hidden=!canSpeak
 try{g=JSON.parse(localStorage.getItem(storeKey))}catch{}
 if(!g)g={names:[],special:true,voice:false,phase:'setup'}
+if(!g.mode)g.mode=g.phase==='setup'?'normal':'spicy'
+let cards
+function chooseMode(mode){
+ g.mode=mode
+ const hot=mode==='spicy'
+ cards=hot?spicyCards:normalCards
+ $('#normal').checked=!hot
+ $('#spicy').checked=hot
+ $('#modeNote').textContent=hot?'150 úkolů pro dospělé včetně flirtu a intimních výzev.':'150 úkolů bez intimních výzev. Pantomima, hádanky a improvizace.'
+ save()
+}
+$('#normal').onchange=()=>chooseMode('normal')
+$('#spicy').onchange=()=>chooseMode('spicy')
+chooseMode(g.mode)
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(g))}catch{}}
 function toast(msg){
  const box=$('aside');box.hidden=false;box.textContent=msg
@@ -461,7 +1478,7 @@ function start(){
   const j=Math.floor(Math.random()*(i+1))
   ;[g.deck[i],g.deck[j]]=[g.deck[j],g.deck[i]]
  }
- g.moves=0;g.phase='pass';render();callName()
+ g.total=g.deck.length;g.moves=0;g.phase='pass';render();callName()
 }
 $('#start').onclick=start
 function callName(){
@@ -507,13 +1524,14 @@ function render(){
   return
  }
  window.scrollTo(0,0)
- const total=g.special?84:69
+ const total=g.total??(g.special?84:69)
  if(g.phase==='end'){
-  room.innerHTML='<h2>Všechny karty splněny!</h2><p>'+total+' karet • Počet tahů '+g.moves+'</p><button id="repeat" class="lime">Hrát znovu</button><button id="exit">Upravit hráče</button>'
+  room.innerHTML='<h2>Všechny karty splněny!</h2><p>'+total+' karet • Počet tahů '+g.moves+'</p><button id="repeat" class="lime">Hrát znovu</button><button id="exit">Hráči a balíček</button>'
   return
  }
  const turn=g.moves%g.names.length,name=escapeText(g.names[turn])
- const top='<div class="row"><b>Kolo '+(1+Math.floor(g.moves/g.names.length))+'</b><b>Zbývá '+g.deck.length+' / '+total+'</b></div>'
+ const tag=g.mode==='spicy'?'<b class="tag hot">Spicy</b>':'<b class="tag">Normal</b>'
+ const top='<div class="row">'+tag+'<b>Kolo '+(1+Math.floor(g.moves/g.names.length))+'</b><b>Zbývá '+g.deck.length+' / '+total+'</b></div>'
  const end='<button class="mini" id="exit">Ukončit hru</button>'
  if(g.phase==='pass'){
   room.innerHTML=top+'<div class="pass"><b>✦　NA TAHU JE　✦</b><h2>'+name+'</h2>Předejte telefon</div><button id="reveal">Otočit kartu</button><p id="next">Na řadě po tobě je <b>'+escapeText(g.names[(turn+1)%g.names.length])+'</b></p>'+end
