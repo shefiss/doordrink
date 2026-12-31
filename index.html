@@ -11,7 +11,7 @@ h1,h2{text-align:center;font-weight:1000;letter-spacing:-.065em;margin:0 0 26px;
 i{font:bold italic .6em Georgia;vertical-align:12%;letter-spacing:-.07em}
 h2{font-size:32px;letter-spacing:-1px;margin:18px auto}
 label{display:block;font-weight:bold;font-size:15px;margin:14px 0 7px}
-form button,.row+button{margin-top:15px}
+#entry button,.row+button{margin-top:15px}
 input{font-size:18px;outline-offset:3px}
 .check{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:24px;font-weight:500}
 [type=checkbox]{width:19px;height:19px;accent-color:#171717}
@@ -35,8 +35,8 @@ details{margin-top:22px}summary{cursor:pointer;font-weight:bold}
 #retry{margin:auto}
 aside{z-index:10}
 </style>
-<body><main><header><b id="brand">18+</b><button id="help">?　Pravidla</button></header>
-<section id="home">
+<body><main><header><b id="brand">18+</b><button type="button" id="help">?　Pravidla</button></header>
+<section id="home"><p role="alert" id="boot">Hra se nespustila. Zkus soubor otevřít přímo v Chromu nebo Safari s povoleným JavaScriptem.</p>
 <svg viewBox="0 0 360 172" aria-hidden="true" fill="#171717" stroke="#171717" stroke-width="4" stroke-linejoin="round">
 <defs><path id="spark" d="M0 -15 Q2 -2 12 0 Q2 2 0 15 Q-2 2 -12 0 Q-2 -2 0 -15Z"/></defs>
 <use href="#spark" x="48" y="92"/><use href="#spark" x="297" y="38"/><use href="#spark" transform="translate(321 112) scale(.63)"/>
@@ -44,12 +44,12 @@ aside{z-index:10}
 <g transform="translate(186 39) rotate(21 47 64)"><rect width="94" height="126" rx="12" fill="#ff6356"/><path d="M64 83 Q26 50 46 39Q58 35 64 48Q74 30 85 43Q94 55 64 83Z" fill="#fffbed"/></g>
 <g transform="translate(129 14) rotate(-4 51 67)"><rect width="102" height="137" rx="12"/><rect width="102" height="131" rx="12" fill="#d2ff54"/><circle cx="51" cy="65" r="32" fill="#fffbed"/><path d="M35 69Q51 95 68 69M42 54v7M60 54v7" stroke-linecap="round" fill="none"/><use href="#spark" transform="translate(15 16) scale(.5)"/><use href="#spark" transform="translate(87 115) scale(.5)"/></g></svg>
 <h1>DO <i>or</i> DRINK</h1>
-<form id="entry"><label for="name">Tvoje přezdívka</label><input id="name" maxlength="20" required placeholder="Třeba Šimon" autocomplete="nickname">
-<div id="new"><button class="lime">Vytvořit hru</button><button type="button" id="join">Připojit se kódem</button>
+<div id="entry"><label for="name">Tvoje přezdívka</label><input id="name" maxlength="20" required placeholder="Třeba Šimon" autocomplete="nickname">
+<div id="new"><button type="button" id="create" class="lime">Vytvořit hru</button><button type="button" id="join">Připojit se kódem</button>
 <label class="check"><input type="checkbox" id="special" checked> Přidat 15 speciálních karet</label></div>
-<div id="existing" hidden><label for="code">Kód hry</label><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000"><button class="lime">Připojit se</button><button id="cancel" type="button">Zpět</button></div></form></section>
-<section id="room" hidden></section><div id="network" role="status"></div><button hidden id="retry" class="mini">Zkusit připojení znovu</button><footer>Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
-<dialog><h2>Jak hrát</h2><p>Jeden hráč vytvoří hru a nechá stránku otevřenou. Jakmile je místnost online, může se připojit zbytek skupiny. Ostatní otevřou stejnou stránku a zadají jeho šestimístný kód. Hrajete v pořadí připojení.</p><p><b>Doprava ✓</b> Úkol je splněný a karta vypadne ze hry.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p><p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p><p>Rošáda, Eso a Shot mají vlastní pokyny. Potvrď je doprava. Hra končí vyčerpáním balíčku.</p><p>Vše je dobrovolné. Respektujte souhlas ostatních. Úkol i pití můžeš kdykoli odmítnout bez postihu.</p><button class="lime" onclick="this.parentNode.close()">Rozumím</button></dialog>
+<div id="existing" hidden><label for="code">Kód hry</label><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000"><button type="button" id="enter" class="lime">Připojit se</button><button id="cancel" type="button">Zpět</button></div></div></section>
+<section id="room" hidden></section><div id="network" role="status"></div><button type="button" hidden id="retry" class="mini">Zkusit připojení znovu</button><footer>v2.1 • Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
+<dialog><h2>Jak hrát</h2><p>Jeden hráč vytvoří hru a nechá stránku otevřenou. Jakmile je místnost online, může se připojit zbytek skupiny. Ostatní otevřou stejnou stránku a zadají jeho šestimístný kód. Hrajete v pořadí připojení.</p><p><b>Doprava ✓</b> Úkol je splněný a karta vypadne ze hry.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p><p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p><p>Rošáda, Eso a Shot mají vlastní pokyny. Potvrď je doprava. Hra končí vyčerpáním balíčku.</p><p>Vše je dobrovolné. Respektujte souhlas ostatních. Úkol i pití můžeš kdykoli odmítnout bez postihu.</p><button type="button" class="lime" onclick="this.parentNode.close()">Rozumím</button></dialog>
 <aside role="status" hidden></aside><script>const cards=[
  [
   "Sepiš všechny svoje ex v abecedním pořadí.",
@@ -526,8 +526,15 @@ function send(action,more={}){
   deadline=setTimeout(()=>{busy=false;render();toast('Čekám na hostitele.')},5000)
  }else toast('Spojení s hostitelem není dostupné.')
 }
-$('#entry').onsubmit=e=>{
- e.preventDefault()
+$('#entry').onkeydown=e=>{
+ if(e.key==='Enter'&&e.target.tagName==='INPUT'){
+  e.preventDefault()
+  submitEntry()
+ }
+}
+$('#create').onclick=$('#enter').onclick=submitEntry
+function submitEntry(){
+ if(!$('#name').reportValidity()||($('#new').hidden&&!$('#code').reportValidity()))return
  if(busy)return
  const name=$('#name').value.trim()
  if(!name)return toast('Zadej přezdívku.')
@@ -575,15 +582,15 @@ function render(){
  room.hidden=false
  const {me,players,turn,phase,card,count,code,special}=state
  const names=players.map(escapeText)
- const roster=names.map((n,i)=>'<div class="row"><span>'+(i+1)+'. '+n+(me===i?' (ty)':'')+(i===0?' ★':'')+'</span>'+(!me&&i?'<button class="mini" data-index="'+i+'">Odebrat</button>':'')+'</div>').join('')+'<button class="mini" data-act="leave">Opustit hru</button>'
+ const roster=names.map((n,i)=>'<div class="row"><span>'+(i+1)+'. '+n+(me===i?' (ty)':'')+(i===0?' ★':'')+'</span>'+(!me&&i?'<button type="button" class="mini" data-index="'+i+'">Odebrat</button>':'')+'</div>').join('')+'<button type="button" class="mini" data-act="leave">Opustit hru</button>'
  if(phase!=='play'){
-  room.innerHTML='<h2>'+(phase==='end'?'Všechny karty splněny!':'Kód hry')+'</h2><div class="big">'+code+'</div><p>'+(special?84:69)+' karet • Hráči ('+players.length+')</p>'+(!me?'<button class="lime" data-act="start">'+(phase==='end'?'Hrát znovu':'Začít hru')+'</button>':'<b>Čekáme, až '+names[0]+' spustí hru.</b>')+roster
+  room.innerHTML='<h2>'+(phase==='end'?'Všechny karty splněny!':'Kód hry')+'</h2><div class="big">'+code+'</div><p>'+(special?84:69)+' karet • Hráči ('+players.length+')</p>'+(!me?'<button type="button" class="lime" data-act="start">'+(phase==='end'?'Hrát znovu':'Začít hru')+'</button>':'<b>Čekáme, až '+names[0]+' spustí hru.</b>')+roster
   return
  }
  const [text,n]=card, mine=turn===me
  const color=['#d2ff54','#69baff','#ff6356','#181818'][n]
  const glass='<svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3H29L25 33H7Z"/><path fill="currentColor" d="M9 15H23L21 28H11Z"/></svg>'
- room.innerHTML='<div class="row"><b>Kód '+code+'</b><b>Zbývá '+count+' / '+(special?84:69)+'</b></div><h2>'+(mine?'Jsi na tahu':'Na tahu je '+names[turn])+'</h2><article class="'+(text.length>105?'long':'')+'" style="--color:'+color+';--ink:'+(n===3?'white':'#171717')+'"><b>✦　'+(n?'ÚKOL':'SPECIÁL')+'　✦</b><strong>'+escapeText(text)+'</strong><div>'+(n?glass.repeat(n)+'<small>'+n+(n===1?' panák':' panáky')+'</small>':'✦')+'</div></article>'+(mine?'<div class="actions"><button class="red" data-act="back">← Nesplněno</button><button class="lime" data-act="done">Splněno →</button></div>':'<p>Čekáš na tah hráče.</p>')+'<details><summary>Hráči ('+players.length+')</summary>'+roster+'</details>'
+ room.innerHTML='<div class="row"><b>Kód '+code+'</b><b>Zbývá '+count+' / '+(special?84:69)+'</b></div><h2>'+(mine?'Jsi na tahu':'Na tahu je '+names[turn])+'</h2><article class="'+(text.length>105?'long':'')+'" style="--color:'+color+';--ink:'+(n===3?'white':'#171717')+'"><b>✦　'+(n?'ÚKOL':'SPECIÁL')+'　✦</b><strong>'+escapeText(text)+'</strong><div>'+(n?glass.repeat(n)+'<small>'+n+(n===1?' panák':' panáky')+'</small>':'✦')+'</div></article>'+(mine?'<div class="actions"><button type="button" class="red" data-act="back">← Nesplněno</button><button type="button" class="lime" data-act="done">Splněno →</button></div>':'<p>Čekáš na tah hráče.</p>')+'<details><summary>Hráči ('+players.length+')</summary>'+roster+'</details>'
  if(mine)swipe($('article'))
 }
 room.onclick=e=>{
@@ -619,4 +626,5 @@ $('#name').value=read('nickname')||''
 const saved=read('current')
 if(saved?.game){host=true;game=saved.game;sync();connect()}
 else if(saved?.info){host=false;connect(saved.info)}
+$('#boot').hidden=true
 </script></body></html>
