@@ -6,12 +6,12 @@ button{cursor:pointer;box-shadow:0 4px #171717;font-size:18px;font-weight:800;to
 button:active{transform:translateY(3px);box-shadow:none}
 header button,.mini,header b{width:auto;font-size:14px;padding:8px 13px;border-radius:30px;box-shadow:none;border:2px solid;font-weight:bold}
 header b{background:#171717;color:white;border-color:#171717}
-#home svg{display:block;width:100%;height:clamp(110px,22svh,200px)}
-h1,h2{text-align:center;font-weight:1000;letter-spacing:-.065em;margin:0 0 26px;font-size:min(14vw,62px);-webkit-text-stroke:.035em}
+#home svg{display:block;width:100%;height:clamp(110px,17svh,200px)}
+h1,h2{text-align:center;font-weight:1000;letter-spacing:-.065em;margin:0 0 14px;font-size:min(14vw,62px);-webkit-text-stroke:.035em}
 i{font:bold italic .6em Georgia;vertical-align:12%;letter-spacing:-.07em}
 h2{font-size:32px;letter-spacing:-1px;margin:18px auto}
 label{display:block;font-weight:bold;font-size:15px;margin:14px 0 7px}
-#entry button,.row+button{margin-top:15px}
+#start{margin-top:15px}
 input{font-size:18px;outline-offset:3px}
 .check{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:24px;font-weight:500}
 [type=checkbox]{width:19px;height:19px;accent-color:#171717}
@@ -34,6 +34,27 @@ details{margin-top:22px}summary{cursor:pointer;font-weight:bold}
 #network:empty{display:none}
 #retry{margin:auto}
 aside{z-index:10}
+
+.add{display:flex;gap:9px}.add input{min-width:0}.add button{width:auto}
+#list{list-style:none;padding:0;margin:12px 0}
+#list li{display:flex;gap:10px;align-items:center;margin:6px 0;background:#fffef8;border:2px solid;border-radius:12px;padding:5px 8px;font-weight:bold}
+#list span{flex:1;overflow-wrap:anywhere}
+#list b{display:grid;place-items:center;background:#171717;color:white;border-radius:9px;min-width:30px;height:30px}
+#list button{width:37px;padding:5px;background:none;border:none;box-shadow:none;font-size:23px}
+#list li:nth-child(3n+1) b{background:#69baff;color:#171717}
+#list li:nth-child(3n+2) b{background:#ff796b;color:#171717}
+.check{margin:11px 0 0;justify-content:start}
+.hint{font-size:14px;color:#49473e;line-height:1.35;margin:9px 0}
+#start{margin-top:19px}
+.pass{border:3px solid;border-radius:24px;padding:38px 13px;background:#d2ff54;box-shadow:0 6px #171717;transform:rotate(-2deg);margin:26px 4px 30px}
+.pass h2{font-size:clamp(34px,12vw,55px);letter-spacing:-.05em}
+.pass b{font-size:14px;letter-spacing:2px}
+#exit{margin-top:24px}
+#next{margin-top:20px}
+#room{width:100%;min-width:0}
+main{overflow-wrap:anywhere}
+body{overflow-x:clip}
+@media(max-height:700px){#home svg{height:92px}article{min-height:240px;padding:16px}}
 </style>
 <body><main><header><b id="brand">18+</b><button type="button" id="help">?　Pravidla</button></header>
 <section id="home"><p role="alert" id="boot">Hra se nespustila. Zkus soubor otevřít přímo v Chromu nebo Safari s povoleným JavaScriptem.</p>
@@ -44,13 +65,24 @@ aside{z-index:10}
 <g transform="translate(186 39) rotate(21 47 64)"><rect width="94" height="126" rx="12" fill="#ff6356"/><path d="M64 83 Q26 50 46 39Q58 35 64 48Q74 30 85 43Q94 55 64 83Z" fill="#fffbed"/></g>
 <g transform="translate(129 14) rotate(-4 51 67)"><rect width="102" height="137" rx="12"/><rect width="102" height="131" rx="12" fill="#d2ff54"/><circle cx="51" cy="65" r="32" fill="#fffbed"/><path d="M35 69Q51 95 68 69M42 54v7M60 54v7" stroke-linecap="round" fill="none"/><use href="#spark" transform="translate(15 16) scale(.5)"/><use href="#spark" transform="translate(87 115) scale(.5)"/></g></svg>
 <h1>DO <i>or</i> DRINK</h1>
-<div id="entry"><label for="name">Tvoje přezdívka</label><input id="name" maxlength="20" required placeholder="Třeba Šimon" autocomplete="nickname">
-<div id="new"><button type="button" id="create" class="lime">Vytvořit hru</button><button type="button" id="join">Připojit se kódem</button>
-<label class="check"><input type="checkbox" id="special" checked> Přidat 15 speciálních karet</label></div>
-<div id="existing" hidden><label for="code">Kód hry</label><input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000"><button type="button" id="enter" class="lime">Připojit se</button><button id="cancel" type="button">Zpět</button></div></div></section>
-<section id="room" hidden></section><div id="network" role="status"></div><button type="button" hidden id="retry" class="mini">Zkusit připojení znovu</button><footer>v2.1 • Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
-<dialog><h2>Jak hrát</h2><p>Jeden hráč vytvoří hru a nechá stránku otevřenou. Jakmile je místnost online, může se připojit zbytek skupiny. Ostatní otevřou stejnou stránku a zadají jeho šestimístný kód. Hrajete v pořadí připojení.</p><p><b>Doprava ✓</b> Úkol je splněný a karta vypadne ze hry.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p><p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p><p>Rošáda, Eso a Shot mají vlastní pokyny. Potvrď je doprava. Hra končí vyčerpáním balíčku.</p><p>Vše je dobrovolné. Respektujte souhlas ostatních. Úkol i pití můžeš kdykoli odmítnout bez postihu.</p><button type="button" class="lime" onclick="this.parentNode.close()">Rozumím</button></dialog>
-<aside role="status" hidden></aside><script>const cards=[
+<div id="entry">
+<label for="name">Kdo hraje?</label>
+<div class="add"><input id="name" autocomplete="off" placeholder="Jména hráčů" enterkeyhint="done" maxlength="500"><button id="add">Přidat</button></div>
+<p class="hint">Jména můžeš oddělit čárkami. Hrajete v pořadí, v jakém je zadáš.</p>
+<ol id="list"></ol>
+<label class="check"><input type="checkbox" id="special" checked> Přidat 15 speciálních karet</label>
+<label class="check" id="voiceLabel"><input type="checkbox" id="voice"> Vyvolávat jména nahlas</label>
+<button id="start" class="lime">Začít hru</button></div></section>
+<section id="room" hidden aria-live="polite"></section>
+<footer>v4.0 • Jen pro dospělé • Hrajte klidně s nealkem</footer></main>
+<dialog><h2>Jak hrát</h2><p>Zadejte jména alespoň dvou hráčů. Telefon si předávejte podle jména na displeji. Každý hráč si svou kartu odkryje sám.</p>
+<p><b>Doprava ✓</b> Splněná karta se vyřadí.</p><p><b>Doleva ×</b> Karta se vrátí na konec balíčku.</p>
+<p>🔵 1 panák　 🔴 2 panáky　 ⚫ 3 panáky</p>
+<p>Rošáda, Eso a Shot mají vlastní pokyny. Rošáda mění místa k sezení, pořadí tahů zůstává stejné.</p>
+<p>Úkol i pití může kdokoli odmítnout bez postihu. Vždy respektujte souhlas ostatních.</p>
+<button class="lime" id="close">Rozumím</button></dialog>
+<aside role="status" hidden></aside>
+<script>const cards=[
  [
   "Sepiš všechny svoje ex v abecedním pořadí.",
   1
@@ -391,212 +423,107 @@ aside{z-index:10}
 const $=s=>document.querySelector(s)
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const room=$('#room')
-let busy=false, state, host, peer, link, generation=0, notice, deadline, game, online=false
-const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0]
-const key=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
-function save(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}
-function read(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}}
-const prefix='cz-dod84-v3-'
-function status(msg){$('#network').textContent=msg}
-function reset(){
- generation++;clearTimeout(deadline)
- const old=peer
- peer=link=state=game=null
- host=busy=online=false
- $("#retry").hidden=true
- if(old)old.destroy()
- save('current',null)
- room.hidden=true;$('#home').hidden=false
- status('');mode(false)
-}
-let loading
-function loadPeer(){
- if(window.Peer)return Promise.resolve()
- if(!loading)loading=new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
-  script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
-  script.onload=()=>window.Peer?resolve():reject()
-  script.onerror=reject
-  document.head.append(script)
- }).catch(e=>{loading=null;throw e})
- return loading
-}
-function snapshot(i){
- return {me:i,players:game.people.map(p=>p.name),phase:game.phase,turn:game.turn,code:game.code,special:game.special,count:game.deck.length,card:cards[game.deck[0]],rev:game.rev}
-}
-function sync(){
- game.rev++
- save('current',{game})
- state=snapshot(0);render()
- game.people.forEach((p,i)=>{if(i&&clients.get(p.id)?.open)clients.get(p.id).send(snapshot(i))})
-}
-const clients=new Map()
-function apply(i,action,rev,index){
- if(i<0||!game)return
- if(rev!==game.rev&&action!=='leave'){if(i&&clients.get(game.people[i].id)?.open)clients.get(game.people[i].id).send(snapshot(i));return}
- if(action==='start'&&!i&&game.phase!=='play')shuffle(game)
- else if(action==='remove'&&!i&&Number.isInteger(index)&&index>0&&game.people[index]||action==='leave'&&i>0){
-  const pos=i||index, [who]=game.people.splice(pos,1)
-  const conn=clients.get(who.id)
-  if(conn?.open)conn.send({error:'Už nejsi ve hře.'})
-  clients.delete(who.id)
-  if(pos<game.turn)game.turn--
-  game.turn%=game.people.length
- }else if(game.phase==='play'&&i===game.turn&&(action==='done'||action==='back')){
-  const id=game.deck.shift()
-  if(action==='back')game.deck.push(id)
-  if(!game.deck.length)game.phase='end'
-  game.turn=(i+1)%game.people.length
- }else return
- sync()
-}
-function accept(c){
- let id
- c.on('data',d=>{
-  if(!host||!game||!d||!c.open)return
-  if(!id){
-   if(typeof d.id!=='string'||!/^([0-9]{1,10}-){3}[0-9]{1,10}$/.test(d.id))return
-   const name=String(d.name||'').trim().slice(0,20)
-   if(!game.people.some(p=>p.id===d.id)){
-    if(!name||game.people.some(p=>p.name.toLowerCase()===name.toLowerCase()))return c.send({error:'Zvol jinou přezdívku.'})
-    game.people.push({name,id:d.id})
-   }
-   id=d.id;clients.set(id,c);sync()
-  }else if(clients.get(id)===c)apply(game.people.findIndex(p=>p.id===id),d.action,d.rev)
- })
- c.on('error',()=>{})
-}
-async function connect(info){
- const gen=++generation
- busy=!host
- status(host?'Připojuji místnost… Hned můžeš hrát na jednom mobilu.':'Připojuji se ke hře…')
- function failed(){
-  if(gen!==generation)return
-  if(host){
-   status('Hra na jednom mobilu. Připojení dalších hráčů není dostupné.')
-   $('#retry').hidden=false
-  }else{
-   reset()
-   toast('Spojení se nezdařilo. Ověř kód a internet na obou mobilech.')
-  }
- }
- clearTimeout(deadline)
- deadline=setTimeout(failed,15000)
- try{
-  await loadPeer()
-  if(gen!==generation)return
-  const p=peer=host?new Peer(prefix+game.code,{secure:true}):new Peer(prefix+'guest-'+key(),{secure:true})
-  p.on('error',()=>{if(gen===generation&&!online)failed()})
-  p.on('disconnected',()=>{if(gen===generation&&host){online=false;failed()}})
-  p.on('close',()=>{if(gen===generation&&!host)failed()})
-  if(host)p.on('connection',accept)
-  p.on('open',()=>{
-   if(gen!==generation)return
-   if(host){
-    online=true;clearTimeout(deadline);$('#retry').hidden=true
-    status('Místnost je online. Nech tuto stránku otevřenou.')
-    return
-   }
-   status('Hledám místnost '+info.code+'…');const c=link=p.connect(prefix+info.code,{reliable:true})
-   c.on('open',()=>{status('Čekám na karty…');c.send(info)})
-   c.on('close',failed);c.on('error',failed)
-   c.on('data',x=>{
-    if(gen!==generation)return
-    if(x.error){reset();toast(String(x.error));return}
-    if(x.code!==info.code||!Array.isArray(x.players)||!Number.isInteger(x.count)||!Number.isInteger(x.turn)||!Number.isInteger(x.me))return
-    clearTimeout(deadline);busy=false;online=true;state=x
-    save('current',{info});status('Připojeno ke hře');render()
-   })
-  })
- }catch{failed()}
-}
-$('#retry').onclick=()=>{
- generation++;if(peer)peer.destroy()
- $('#retry').hidden=true;online=false;connect()
-}
-function send(action,more={}){
- if(busy)return
- if(action==='leave'){
-  if(!host&&link?.open)link.send({action,rev:state.rev})
-  clients.clear();reset();return
- }
- if(host)apply(0,action,state.rev,more.index)
- else if(link?.open){
-  link.send({action,rev:state.rev});busy=true
-  deadline=setTimeout(()=>{busy=false;render();toast('Čekám na hostitele.')},5000)
- }else toast('Spojení s hostitelem není dostupné.')
-}
-$('#entry').onkeydown=e=>{
- if(e.key==='Enter'&&e.target.tagName==='INPUT'){
-  e.preventDefault()
-  submitEntry()
- }
-}
-$('#create').onclick=$('#enter').onclick=submitEntry
-function submitEntry(){
- if(!$('#name').reportValidity()||($('#new').hidden&&!$('#code').reportValidity()))return
- if(busy)return
- const name=$('#name').value.trim()
- if(!name)return toast('Zadej přezdívku.')
- save('nickname',name)
- host=!$('#new').hidden
- if(host){
-  clients.clear()
-  game={code:String(100000+rand()%900000),people:[{name,id:'host'}],special:$('#special').checked,phase:'lobby',turn:0,deck:[],rev:0}
-  sync();connect()
- }else{
-  const code=$('#code').value
-  let id=read('player'+code+name)||key()
-  save('player'+code+name,id)
-  connect({code,id,name})
- }
-}
-function shuffle(s){
- s.deck=cards.map((_,i)=>i).filter(i=>s.special||cards[i][1])
- for(let i=s.deck.length-1;i;i--){
-  const j=Math.floor(Math.random()*(i+1))
-  ;[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]
- }
- s.turn=0
- s.phase='play'
+const input=$('#name'), storeKey='dod-single-v4'
+let busy=false, notice, g
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
+$('#voiceLabel').hidden=!canSpeak
+try{g=JSON.parse(localStorage.getItem(storeKey))}catch{}
+if(!g)g={names:[],special:true,voice:false,phase:'setup'}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(g))}catch{}}
+function toast(msg){
+ const box=$('aside');box.hidden=false;box.textContent=msg
+ clearTimeout(notice);notice=setTimeout(()=>box.hidden=true,3200)
 }
 $('#help').onclick=()=>$('dialog').showModal()
-function mode(join){
- $('#new').hidden=join
- $('#existing').hidden=!join
- $('#code').required=join
- if(join)$('#code').focus()
- else $('#code').value=''
+$('#close').onclick=()=>$('dialog').close()
+$('#special').onchange=e=>{g.special=e.target.checked;save()}
+$('#voice').onchange=e=>{g.voice=e.target.checked;save()}
+function add(){
+ const values=input.value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)
+ if(!values.length){toast('Zadej jméno hráče.');input.focus();return false}
+ if(values.some(x=>x.length>24)){toast('Jméno může mít nejvýš 24 znaků.');return false}
+ const names=g.names.concat(values)
+ if(new Set(names.map(x=>x.toLocaleLowerCase('cs'))).size!==names.length){toast('Každý hráč potřebuje jinou přezdívku.');return false}
+ g.names=names;input.value='';render();return true
 }
-$('#join').onclick=()=>mode(true)
-$('#cancel').onclick=()=>mode(false)
-function toast(msg){
- clearTimeout(notice)
- const box=$('aside')
- box.hidden=false
- box.textContent=msg
- notice=setTimeout(()=>box.hidden=true,5500)
+$('#add').onclick=()=>{if(add())input.focus()}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}}
+$('#list').onclick=e=>{
+ const b=e.target.closest('button')
+ if(b){g.names.splice(+b.dataset.i,1);render()}
 }
-function render(){
- $('#home').hidden=true
- room.hidden=false
- const {me,players,turn,phase,card,count,code,special}=state
- const names=players.map(escapeText)
- const roster=names.map((n,i)=>'<div class="row"><span>'+(i+1)+'. '+n+(me===i?' (ty)':'')+(i===0?' ★':'')+'</span>'+(!me&&i?'<button type="button" class="mini" data-index="'+i+'">Odebrat</button>':'')+'</div>').join('')+'<button type="button" class="mini" data-act="leave">Opustit hru</button>'
- if(phase!=='play'){
-  room.innerHTML='<h2>'+(phase==='end'?'Všechny karty splněny!':'Kód hry')+'</h2><div class="big">'+code+'</div><p>'+(special?84:69)+' karet • Hráči ('+players.length+')</p>'+(!me?'<button type="button" class="lime" data-act="start">'+(phase==='end'?'Hrát znovu':'Začít hru')+'</button>':'<b>Čekáme, až '+names[0]+' spustí hru.</b>')+roster
-  return
+function start(){
+ if(input.value.trim()&&!add())return
+ if(g.names.length<2){toast('Přidej alespoň dva hráče.');input.focus();return}
+ input.blur()
+ g.deck=cards.map((v,i)=>i).filter(i=>g.special||cards[i][1])
+ for(let i=g.deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[g.deck[i],g.deck[j]]=[g.deck[j],g.deck[i]]
  }
- const [text,n]=card, mine=turn===me
- const color=['#d2ff54','#69baff','#ff6356','#181818'][n]
- const glass='<svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3H29L25 33H7Z"/><path fill="currentColor" d="M9 15H23L21 28H11Z"/></svg>'
- room.innerHTML='<div class="row"><b>Kód '+code+'</b><b>Zbývá '+count+' / '+(special?84:69)+'</b></div><h2>'+(mine?'Jsi na tahu':'Na tahu je '+names[turn])+'</h2><article class="'+(text.length>105?'long':'')+'" style="--color:'+color+';--ink:'+(n===3?'white':'#171717')+'"><b>✦　'+(n?'ÚKOL':'SPECIÁL')+'　✦</b><strong>'+escapeText(text)+'</strong><div>'+(n?glass.repeat(n)+'<small>'+n+(n===1?' panák':' panáky')+'</small>':'✦')+'</div></article>'+(mine?'<div class="actions"><button type="button" class="red" data-act="back">← Nesplněno</button><button type="button" class="lime" data-act="done">Splněno →</button></div>':'<p>Čekáš na tah hráče.</p>')+'<details><summary>Hráči ('+players.length+')</summary>'+roster+'</details>'
- if(mine)swipe($('article'))
+ g.moves=0;g.phase='pass';render();callName()
+}
+$('#start').onclick=start
+function callName(){
+ if(canSpeak&&g.voice&&g.phase==='pass'){
+  try{
+   speechSynthesis.cancel()
+   const line=new SpeechSynthesisUtterance('Na tahu je '+g.names[g.moves%g.names.length])
+   line.lang='cs-CZ'
+   line.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('Hlas není k dispozici. Sleduj jméno na displeji.')}
+   speechSynthesis.speak(line)
+  }catch{toast('Hlas není k dispozici.')}
+ }
+}
+function finish(done){
+ if(busy||g.phase!=='play')return
+ busy=true
+ const id=g.deck.shift()
+ if(!done)g.deck.push(id)
+ g.moves++;g.phase=g.deck.length?'pass':'end';save();callName()
+ setTimeout(()=>{busy=false;render()},160)
 }
 room.onclick=e=>{
- const {act,index}=e.target.dataset
- if(index&&confirm('Odebrat hráče '+state.players[index]+'?'))send('remove',{index:+index})
- if(act&&(act!=='leave'||confirm(host?'Ukončit hru pro všechny?':'Opravdu odejít ze hry?')))send(act)
+ if(busy)return
+ switch(e.target.id){
+  case 'reveal':g.phase='play';render();break
+  case 'yes':finish(true);break
+  case 'no':finish(false);break
+  case 'repeat':start();break
+  case 'exit':
+   if(g.phase!=='end'&&!confirm('Ukončit rozehranou hru? Jména zůstanou v seznamu.'))return
+   if(canSpeak)speechSynthesis.cancel()
+   g.phase='setup';g.deck=[];render();break
+ }
+}
+function render(){
+ save()
+ const setup=g.phase==='setup'
+ $('#home').hidden=!setup;room.hidden=setup
+ if(setup){
+  room.innerHTML=''
+  $('#special').checked=g.special;$('#voice').checked=g.voice
+  $('#list').innerHTML=g.names.map((n,i)=>'<li><b>'+(i+1)+'</b><span>'+escapeText(n)+'</span><button aria-label="Odebrat hráče '+(i+1)+'" data-i="'+i+'">×</button></li>').join('')
+  return
+ }
+ window.scrollTo(0,0)
+ const total=g.special?84:69
+ if(g.phase==='end'){
+  room.innerHTML='<h2>Všechny karty splněny!</h2><p>'+total+' karet • Počet tahů '+g.moves+'</p><button id="repeat" class="lime">Hrát znovu</button><button id="exit">Upravit hráče</button>'
+  return
+ }
+ const turn=g.moves%g.names.length,name=escapeText(g.names[turn])
+ const top='<div class="row"><b>Kolo '+(1+Math.floor(g.moves/g.names.length))+'</b><b>Zbývá '+g.deck.length+' / '+total+'</b></div>'
+ const end='<button class="mini" id="exit">Ukončit hru</button>'
+ if(g.phase==='pass'){
+  room.innerHTML=top+'<div class="pass"><b>✦　NA TAHU JE　✦</b><h2>'+name+'</h2>Předejte telefon</div><button id="reveal">Otočit kartu</button><p id="next">Na řadě po tobě je <b>'+escapeText(g.names[(turn+1)%g.names.length])+'</b></p>'+end
+  return
+ }
+ const [text,n]=cards[g.deck[0]]
+ const color=['#d2ff54','#69baff','#ff6356','#181818'][n]
+ const glass='<svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3H29L25 33H7Z"/><path fill="currentColor" d="M9 15H23L21 28H11Z"/></svg>'
+ room.innerHTML=top+'<h2>'+name+'</h2><article class="'+(text.length>105?'long':'')+'" style="--color:'+color+';--ink:'+(n===3?'white':'#171717')+'"><b>✦　'+(n?'ÚKOL':'SPECIÁL')+'　✦</b><strong>'+escapeText(text)+'</strong><div>'+(n?glass.repeat(n)+'<small>'+n+(n===1?' panák':' panáky')+'</small>':'✦')+'</div></article><div class="actions"><button class="red" id="no">← Nesplněno</button><button class="lime" id="yes">Splněno →</button></div>'+end
+ swipe($('article'))
 }
 function swipe(el){
  let start,id,dx
@@ -617,14 +544,11 @@ function swipe(el){
   el.style.transition=''
   if(e.type==='pointerup'&&Math.abs(dx)>el.offsetWidth*.23){
    el.style.transform='translateX('+Math.sign(dx)*150+'vw)'
-   send(dx>0?'done':'back')
+   finish(dx>0)
   }else el.style.transform=''
  }
 }
 
-$('#name').value=read('nickname')||''
-const saved=read('current')
-if(saved?.game){host=true;game=saved.game;sync();connect()}
-else if(saved?.info){host=false;connect(saved.info)}
-$('#boot').hidden=true
+
+render();$('#boot').hidden=true
 </script></body></html>
